@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramsons Hosiery Works — Digital Trade Catalog</title>
+  <meta name="description" content="Official Wholesale & Manufacturing Catalog — Ramsons Hosiery Works." />
+
+  <!-- WhatsApp / Social Rich Link Thumbnail -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ramsons Hosiery Works | Digital Trade Catalog" />
+  <meta property="og:description" content="Explore our latest knitwear, sportswear, polos, and tracksuits. Tap to view specs & inquire directly." />
+  <meta property="og:image" content="https://supremeghost87-art.github.io/ramsons-catalog/images/preview-banner.jpg" />
+  <meta property="og:url" content="https://supremeghost87-art.github.io/ramsons-catalog/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#121417" />
+  <link rel="apple-touch-icon" href="images/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --ink: #121417;
+      --muted: #646973;
+      --accent: #B48A3E;
+      --border: #E6E3DC;
+      --whatsapp: #1E7E48;
+      --danger: #B91C1C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    header {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 18px 16px 22px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .greeting {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .manage-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F3F4F6;
+      border: 1px solid rgba(180, 138, 62, 0.65);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .manage-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .brand-center {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      padding: 3px 11px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.08);
+      color: #D1D5DB;
+    }
+
+    /* Controls */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 247, 244, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .search-row {
+      max-width: 1100px;
+      margin: 0 auto 10px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-row input:focus { border-color: var(--accent); }
+
+    .share-view-btn {
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: #FFFBF2;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .filter-row {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .sub-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .pill {
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .sub-pill.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* Grid & Cards */
+    main {
+      max-width: 1100px;
+      margin: 22px auto 30px;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(18, 20, 23, 0.04);
+    }
+
+    .img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 4.5;
+      background: #EFECE6;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(18, 20, 23, 0.88);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      z-index: 2;
+    }
+
+    .shortlist-toggle {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .shortlist-toggle.added {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .view-bar {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .view-btn {
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .view-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .specs {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 12px;
+      font-size: 13px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spec-label { color: var(--muted); }
+    .spec-val { font-weight: 600; text-align: right; }
+
+    .size-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: flex-end;
+    }
+
+    .size-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .size-chip.selected {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .swatch-section { margin-bottom: 14px; }
+    .swatch-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .swatch-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      background: var(--bg);
+      padding: 4px 9px 4px 5px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .swatch-item.selected {
+      border-color: var(--ink);
+      background: #EFECE6;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .wa-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .wa-btn:hover { background: var(--whatsapp); }
+
+    .copy-btn {
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Floating Shortlist Tray */
+    .shortlist-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .shortlist-bar.visible { display: flex; }
+
+    .shortlist-send {
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 20, 23, 0.92);
+      padding: 14px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 600px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      margin: auto;
+    }
+
+    .modal-header {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .modal-close {
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-img-area {
+      background: #EFECE6;
+      max-height: 62vh;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-img-area img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .modal-controls {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Admin Form Styling */
+    .admin-body { padding: 18px; display: grid; gap: 14px; }
+    .admin-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dynamic-list { display: grid; gap: 8px; }
+    .dynamic-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: #FEE2E2;
+      color: var(--danger);
+      border: 1px solid #FCA5A5;
+    }
+
+    .manage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+
+    .notice {
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #FFFBF2;
+      border: 1px solid var(--accent);
+      color: var(--ink);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="greeting" id="dynamicGreeting">GOOD MORNING, VALUED PARTNER</div>
+    <button class="manage-btn" onclick="openAdminGate()">Add / Manage</button>
+  </div>
+  <div class="brand-center">
+    <h1>RAMSONS HOSIERY WORKS</h1>
+    <div class="status-pill" id="offlineStatus">Trade Catalog • Ready for Offline Viewing</div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-row">
+    <input type="text" id="searchInput" placeholder="Search Article No., Fabric, GSM, or Style..." />
+    <button class="share-view-btn" id="shareViewBtn" onclick="shareFilteredView()">Share View</button>
+  </div>
+  <div class="filter-row" id="categoryBar"></div>
+  <div class="filter-row sub-row" id="subCategoryBar" style="display:none;"></div>
+</div>
+
+<main>
+  <div class="grid" id="catalogGrid"></div>
+</main>
+
+<!-- Floating Multi-Item Shortlist Bar -->
+<div class="shortlist-bar" id="shortlistBar">
+  <div>
+    <strong id="shortlistCount">0 Items Shortlisted</strong>
+    <div style="font-size:11px; color:#D1D5DB;">Tap items to add or send inquiry</div>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button class="btn-sm" onclick="clearShortlist()">Clear</button>
+    <button class="shortlist-send" onclick="sendShortlistWhatsApp()">Inquire All on WhatsApp</button>
+  </div>
+</div>
+
+<!-- Fullscreen Image Zoom Modal -->
+<div class="modal" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span id="modalHeaderTitle" style="font-weight:700; font-size:14px;">Product View</span>
+      <button class="modal-close" onclick="closeLightbox()">&times;</button>
+    </div>
+    <div class="modal-img-area">
+      <img id="modalImg" src="" alt="Full Product View" />
+    </div>
+    <div class="modal-controls">
+      <div>
+        <div class="cat-tag" id="modalMeta"></div>
+        <h3 id="modalTitle" style="font-size:18px;"></h3>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;" id="modalViews"></div>
+      <a class="wa-btn" id="modalWaBtn" href="#" target="_blank" rel="noopener">Inquire on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- Editor Add / Manage Modal -->
+<div class="modal" id="adminModal" onclick="if(event.target===this) closeAdmin()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span style="font-weight:700; font-size:15px;">Editor Mode — Ramsons Hosiery Works</span>
+      <button class="modal-close" onclick="closeAdmin()">&times;</button>
+    </div>
+
+    <!-- Step 1: Editor Gate -->
+    <div class="admin-body" id="adminLoginView">
+      <p style="font-size:13px; color:var(--muted);">
+        Viewers do not need to sign in. Only authorized editors with an approved email/phone and GitHub repository token can add or modify items.
+      </p>
+      <div class="field">
+        <label>Approved Email or Phone Number</label>
+        <input type="text" id="editorContactInput" placeholder="e.g. owner@ramsonshosiery.com or 98XXXXXXXX" />
+      </div>
+      <div class="field">
+        <label>GitHub Username</label>
+        <input type="text" id="ghOwnerInput" placeholder="your-github-username" />
+      </div>
+      <div class="field">
+        <label>Repository Name</label>
+        <input type="text" id="ghRepoInput" value="ramsons-catalog" />
+      </div>
+      <div class="field">
+        <label>GitHub Fine-Grained Token (Contents: Read &amp; Write)</label>
+        <input type="password" id="ghTokenInput" placeholder="github_pat_..." />
+      </div>
+      <div id="loginError" style="color:var(--danger); font-size:12px; display:none;"></div>
+      <button class="btn-primary" onclick="unlockEditor()">Unlock Editor Access</button>
+    </div>
+
+    <!-- Step 2: Unlocked Editor Workspace -->
+    <div class="admin-body" id="adminWorkspace" style="display:none;">
+      <div class="admin-tabs">
+        <button class="pill active" id="tabAddBtn" onclick="switchAdminTab('add')">+ Add / Edit Article</button>
+        <button class="pill" id="tabManageBtn" onclick="switchAdminTab('manage')">Manage Articles (<span id="manageTotalCount">0</span>)</button>
+        <button class="btn-sm" style="margin-left:auto;" onclick="lockEditor()">Lock</button>
+      </div>
+
+      <div id="adminStatusBanner" class="notice" style="display:none;"></div>
+
+      <!-- Add / Edit Form -->
+      <div id="adminAddPane" style="display:grid; gap:12px;">
+        <input type="hidden" id="editOriginalIndex" value="-1" />
+
+        <div class="row-2">
+          <div class="field">
+            <label>Article No. / ID *</label>
+            <input type="text" id="fId" placeholder="e.g. RHW-105" />
+          </div>
+          <div class="field">
+            <label>Article Name *</label>
+            <input type="text" id="fName" placeholder="e.g. Spun Rice Knit Polo" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Category *</label>
+            <input type="text" id="fCategory" list="catSuggestions" placeholder="Pick or type new..." />
+            <datalist id="catSuggestions"></datalist>
+          </div>
+          <div class="field">
+            <label>Sub-Category</label>
+            <input type="text" id="fSubCategory" list="subSuggestions" placeholder="Pick or type new..." />
+            <datalist id="subSuggestions"></datalist>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Fabric Type *</label>
+            <input type="text" id="fFabric" placeholder="e.g. 100% Spun Rice Knit" />
+          </div>
+          <div class="field">
+            <label>GSM *</label>
+            <input type="text" id="fGsm" placeholder="e.g. 220 GSM" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Available Sizes (comma separated) *</label>
+            <input type="text" id="fSizes" placeholder="S, M, L, XL, XXL" />
+          </div>
+          <div class="field">
+            <label>Notes / MOQ (optional)</label>
+            <input type="text" id="fNotes" placeholder="e.g. 6 pcs set ratio" />
+          </div>
+        </div>
+
+        <!-- Multi-Angle Views -->
+        <div class="field">
+          <label>Article Photos / Views (Only uploaded views appear on card)</label>
+          <div class="dynamic-list" id="viewsEditorList"></div>
+          <button type="button" class="btn-sm" onclick="addViewRow()">+ Add View Photo (Front / Back / Collar)</button>
+        </div>
+
+        <!-- Color Swatches -->
+        <div class="field">
+          <label>Color Swatches (Optional photo per color)</label>
+          <div class="dynamic-list" id="colorsEditorList"></div>
+          <button type="button" class="btn-sm" onclick="addColorRow()">+ Add Color Swatch</button>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-primary" style="flex:1;" id="saveArticleBtn" onclick="saveArticleToGitHub()">Save &amp; Publish to Catalog</button>
+          <button type="button" class="btn-sm" id="cancelEditBtn" style="display:none;" onclick="resetArticleForm()">Cancel Edit</button>
+        </div>
+      </div>
+
+      <!-- Manage Existing Articles & Bulk Rename -->
+      <div id="adminManagePane" style="display:none; gap:14px;">
+        <div class="field">
+          <label>WhatsApp Inquiry Number (with 91, no +)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="fWhatsappNum" placeholder="9198XXXXXXXX" />
+            <button type="button" class="btn-sm" onclick="saveWhatsappNumber()">Save Number</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Bulk Rename Category or Sub-Category</label>
+          <div class="row-2">
+            <input type="text" id="renameOldVal" placeholder="Exact old name" />
+            <input type="text" id="renameNewVal" placeholder="New name" />
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn-sm" onclick="bulkRename('category')">Rename Category</button>
+            <button type="button" class="btn-sm" onclick="bulkRename('subCategory')">Rename Sub-Category</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Existing Articles</label>
+          <div class="dynamic-list" id="manageItemsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================
+  // EDITOR ALLOW-LIST PLACEHOLDERS (Replace with your details)
+  // =========================================================
+  const ALLOWED_EDITORS = [
+    "bhavikberi18@gmail.com",
+    "supremeghost87@gmail.com",
+    "9803767823",
+    "9216407823",
+  ];
+
+  let allProducts = [];
+  let whatsappNumber = "";
+  let selectedCat = "All";
+  let selectedSub = "All";
+  let searchQuery = "";
+  let cardSelections = {}; // { idx: { color: '', size: '' } }
+  let shortlist = []; // [{ idx, id, name, fabric, gsm, color, size }]
+
+  // 1. Dynamic Time-Based Greeting
+  function setGreeting() {
+    const hr = new Date().getHours();
+    let label = "GOOD EVENING, VALUED PARTNER";
+    if (hr >= 5 && hr < 12) label = "GOOD MORNING, VALUED PARTNER";
+    else if (hr >= 12 && hr < 17) label = "GOOD AFTERNOON, VALUED PARTNER";
+    document.getElementById("dynamicGreeting").textContent = label;
+  }
+
+  // 2. Initialize Catalog & URL Filter Params
+  async function init() {
+    setGreeting();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("cat")) selectedCat = params.get("cat");
+    if (params.get("sub")) selectedSub = params.get("sub");
+
+    try {
+      const res = await fetch("products.json?t=" + Date.now());
+      const data = await res.json();
+      allProducts = data.products || [];
+      whatsappNumber = data.whatsappNumber || "";
+      renderCategories();
+      renderGrid();
+    } catch (err) {
+      document.getElementById("catalogGrid").innerHTML =
+        '<div class="empty">Unable to load products.json. View via GitHub Pages or a local web server.</div>';
+    }
+  }
+
+  function renderCategories() {
+    const catBar = document.getElementById("categoryBar");
+    const categories = ["All", ...new Set(allProducts.map(p => p.category).filter(Boolean))];
+    if (!categories.includes(selectedCat)) selectedCat = "All";
+
+    catBar.innerHTML = categories.map(cat => `
+      <button class="pill ${cat === selectedCat ? "active" : ""}" onclick="selectCategory('${escapeJs(cat)}')">
+        ${escapeHtml(cat)}
+      </button>
+    `).join("");
+
+    renderSubCategories();
+    updateShareButton();
+  }
+
+  function renderSubCategories() {
+    const subBar = document.getElementById("subCategoryBar");
+    if (selectedCat === "All") {
+      subBar.style.display = "none";
+      return;
+    }
+
+    const subs = [...new Set(
+      allProducts
+        .filter(p => p.category === selectedCat && p.subCategory)
+        .map(p => p.subCategory)
+    )];
+
+    if (subs.length === 0) {
+      subBar.style.display = "none";
+      return;
+    }
+
+    subBar.style.display = "flex";
+    const allSubs = ["All", ...subs];
+    if (!allSubs.includes(selectedSub)) selectedSub = "All";
+
+    subBar.innerHTML = allSubs.map(sub => `
+      <button class="pill sub-pill ${sub === selectedSub ? "active" : ""}" onclick="selectSubCategory('${escapeJs(sub)}')">
+        ${escapeHtml(sub)}
+      </button>
+    `).join("");
+  }
+
+  function selectCategory(cat) {
+    selectedCat = cat;
+    selectedSub = "All";
+    renderCategories();
+    renderGrid();
+  }
+
+  function selectSubCategory(sub) {
+    selectedSub = sub;
+    renderSubCategories();
+    updateShareButton();
+    renderGrid();
+  }
+
+  function updateShareButton() {
+    const btn = document.getElementById("shareViewBtn");
+    btn.style.display = selectedCat !== "All" ? "inline-block" : "none";
+  }
+
+  function shareFilteredView() {
+    const url = new URL(window.location.origin + window.location.pathname);
+    if (selectedCat !== "All") url.searchParams.set("cat", selectedCat);
+    if (selectedSub !== "All") url.searchParams.set("sub", selectedSub);
+    const label = selectedSub !== "All" ? `${selectedCat} (${selectedSub})` : selectedCat;
+
+    if (navigator.share) {
+      navigator.share({
+        title: `Ramsons Hosiery Works — ${label}`,
+        text: `Explore our ${label} range at Ramsons Hosiery Works:`,
+        url: url.toString()
+      }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(url.toString());
+      alert(`Link copied for ${label}!`);
+    }
+  }
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    renderGrid();
+  });
+
+  function getSelection(idx) {
+    if (!cardSelections[idx]) cardSelections[idx] = { color: "", size: "" };
+    return cardSelections[idx];
+  }
+
+  function selectSize(idx, size, el) {
+    const sel = getSelection(idx);
+    sel.size = sel.size === size ? "" : size;
+    document.querySelectorAll(`.sz-${idx}`).forEach(b => b.classList.remove("selected"));
+    if (sel.size) el.classList.add("selected");
+    updateCardWaLink(idx);
+  }
+
+  function selectSwatch(idx, colorName, colorImg, el) {
+    const sel = getSelection(idx);
+    sel.color = sel.color === colorName ? "" : colorName;
+    document.querySelectorAll(`.sw-${idx}`).forEach(b => b.classList.remove("selected"));
+    if (sel.color) el.classList.add("selected");
+
+    if (colorImg) {
+      const imgEl = document.getElementById(`prod-img-${idx}`);
+      if (imgEl) imgEl.src = colorImg;
+    }
+    updateCardWaLink(idx);
+  }
+
+  function switchView(idx, imgSrc, el) {
+    if (!imgSrc) return;
+    const imgEl = document.getElementById(`prod-img-${idx}`);
+    if (imgEl) imgEl.src = imgSrc;
+    document.querySelectorAll(`.vb-${idx}`).forEach(b => b.classList.remove("active"));
+    el.classList.add("active");
+  }
+
+  function buildWhatsAppUrl(p, idx) {
+    const sel = getSelection(idx);
+    let lines = [
+      `Hello Ramsons Hosiery Works, I would like to inquire about:`,
+      `• Article: ${p.id} — ${p.name}`,
+      `• Fabric: ${p.fabric} (${p.gsm})`
+    ];
+    if (sel.color) lines.push(`• Preferred Color: ${sel.color}`);
+    if (sel.size) lines.push(`• Preferred Size: ${sel.size}`);
+
+    const text = encodeURIComponent(lines.join("\n"));
+    return whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${text}` : `https://wa.me/?text=${text}`;
+  }
+
+  function updateCardWaLink(idx) {
+    const p = allProducts[idx];
+    const btn = document.getElementById(`wa-link-${idx}`);
+    if (p && btn) btn.href = buildWhatsAppUrl(p, idx);
+  }
+
+  function copySpecs(idx) {
+    const p = allProducts[idx];
+    const sel = getSelection(idx);
+    const text = [
+      `Ramsons Hosiery Works`,
+      `Article: ${p.id} — ${p.name}`,
+      `Category: ${p.category}${p.subCategory ? " • " + p.subCategory : ""}`,
+      `Fabric: ${p.fabric} | Weight: ${p.gsm}`,
+      `Sizes: ${(p.sizes || []).join(", ")}`,
+      sel.color ? `Selected Color: ${sel.color}` : "",
+      sel.size ? `Selected Size: ${sel.size}` : ""
+    ].filter(Boolean).join("\n");
+
+    navigator.clipboard.writeText(text);
+    alert(`Copied specs for ${p.id}!`);
+  }
+
+  // 3. Multi-Item Shortlist
+  function toggleShortlist(idx) {
+    const p = allProducts[idx];
+    const existingIdx = shortlist.findIndex(item => item.idx === idx);
+    if (existingIdx > -1) {
+      shortlist.splice(existingIdx, 1);
+    } else {
+      const sel = getSelection(idx);
+      shortlist.push({
+        idx,
+        id: p.id,
+        name: p.name,
+        fabric: p.fabric,
+        gsm: p.gsm,
+        color: sel.color,
+        size: sel.size
+      });
+    }
+    renderGrid();
+    renderShortlistBar();
+  }
+
+  function clearShortlist() {
+    shortlist = [];
+    renderGrid();
+    renderShortlistBar();
+  }
+
+  function renderShortlistBar() {
+    const bar = document.getElementById("shortlistBar");
+    if (shortlist.length === 0) {
+      bar.classList.remove("visible");
+      return;
+    }
+    bar.classList.add("visible");
+    document.getElementById("shortlistCount").textContent =
+      `${shortlist.length} Article${shortlist.length > 1 ? "s" : ""} Shortlisted`;
+  }
+
+  function sendShortlistWhatsApp() {
+    if (shortlist.length === 0) return;
+    const itemsText = shortlist.map((item, i) => {
+      const extras = [item.color ? `Color: ${item.color}` : "", item.size ? `Size: ${item.size}` : ""].filter(Boolean).join(", ");
+      return `${i + 1}. ${item.id} (${item.name}) — ${item.fabric}, ${item.gsm}${extras ? " [" + extras + "]" : ""}`;
+    }).join("\n");
+
+    const msg = encodeURIComponent(`Hello Ramsons Hosiery Works, please share details & wholesale rates for these shortlisted articles:\n\n${itemsText}`);
+    const url = whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    window.open(url, "_blank", "noopener");
+  }
+
+  // 4. Fullscreen Lightbox
+  function openLightbox(idx) {
+    const p = allProducts[idx];
+    if (!p) return;
+    const currentSrc = document.getElementById(`prod-img-${idx}`).src;
+    document.getElementById("modalImg").src = currentSrc;
+    document.getElementById("modalHeaderTitle").textContent = p.id;
+    document.getElementById("modalMeta").textContent = `${p.category}${p.subCategory ? " • " + p.subCategory : ""} • ${p.fabric} (${p.gsm})`;
+    document.getElementById("modalTitle").textContent = p.name;
+
+    const viewsContainer = document.getElementById("modalViews");
+    const angles = [];
+    (p.views || []).forEach(v => { if (v.image) angles.push({ label: v.label, image: v.image }); });
+    (p.colors || []).forEach(c => { if (c.image) angles.push({ label: `Color: ${c.name}`, image: c.image }); });
+
+    viewsContainer.innerHTML = angles.length > 1 ? angles.map(a => `
+      <button class="pill ${currentSrc.endsWith(a.image) ? "active" : ""}"
+        onclick="document.getElementById('modalImg').src='${a.image}'; document.querySelectorAll('#modalViews .pill').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
+        ${escapeHtml(a.label)}
+      </button>
+    `).join("") : "";
+
+    document.getElementById("modalWaBtn").href = buildWhatsAppUrl(p, idx);
+    document.getElementById("lightboxModal").classList.add("open");
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightboxModal").classList.remove("open");
+  }
+
+  // 5. Render Main Product Grid
+  function renderGrid() {
+    const grid = document.getElementById("catalogGrid");
+    const filtered = allProducts
+      .map((p, originalIndex) => ({ ...p, originalIndex }))
+      .filter(p => {
+        const matchCat = selectedCat === "All" || p.category === selectedCat;
+        const matchSub = selectedSub === "All" || p.subCategory === selectedSub;
+        const matchSearch = !searchQuery ||
+          (p.id || "").toLowerCase().includes(searchQuery) ||
+          (p.name || "").toLowerCase().includes(searchQuery) ||
+          (p.fabric || "").toLowerCase().includes(searchQuery) ||
+          (p.gsm || "").toLowerCase().includes(searchQuery) ||
+          (p.subCategory || "").toLowerCase().includes(searchQuery);
+        return matchCat && matchSub && matchSearch;
+      });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="empty">No matching articles found.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => {
+      const idx = p.originalIndex;
+      const views = (p.views || []).filter(v => v.image);
+      const defaultImg = views.length > 0 ? views[0].image : "";
+      const isShortlisted = shortlist.some(s => s.idx === idx);
+      const sel = getSelection(idx);
+
+      return `
+        <article class="card">
+          <div class="img-wrap" onclick="openLightbox(${idx})">
+            <span class="art-badge">${escapeHtml(p.id)}</span>
+            <button class="shortlist-toggle ${isShortlisted ? "added" : ""}"
+              onclick="event.stopPropagation(); toggleShortlist(${idx})">
+              ${isShortlisted ? "✓ Shortlisted" : "+ Shortlist"}
+            </button>
+            <img id="prod-img-${idx}" src="${defaultImg}" alt="${escapeHtml(p.name)}" loading="lazy"
+              onerror="this.src='https://placehold.co/600x675/EFECE6/646973?text=${encodeURIComponent(p.id)}'">
+            ${views.length > 1 ? `
+              <div class="view-bar" onclick="event.stopPropagation()">
+                ${views.map((v, vIdx) => `
+                  <button class="view-btn vb-${idx} ${vIdx === 0 ? "active" : ""}"
+                    onclick="switchView(${idx}, '${escapeJs(v.image)}', this)">
+                    ${escapeHtml(v.label)}
+                  </button>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="card-body">
+            <div class="cat-tag">${escapeHtml(p.category)}${p.subCategory ? " • " + escapeHtml(p.subCategory) : ""}</div>
+            <h2 class="title">${escapeHtml(p.name)}</h2>
+
+            <div class="specs">
+              <div class="spec-row"><span class="spec-label">Fabric</span><span class="spec-val">${escapeHtml(p.fabric)}</span></div>
+              <div class="spec-row"><span class="spec-label">Weight</span><span class="spec-val">${escapeHtml(p.gsm)}</span></div>
+              <div class="spec-row">
+                <span class="spec-label">Sizes</span>
+                <div class="size-pills">
+                  ${(p.sizes || []).map(sz => `
+                    <span class="size-chip sz-${idx} ${sel.size === sz ? "selected" : ""}"
+                      onclick="selectSize(${idx}, '${escapeJs(sz)}', this)">${escapeHtml(sz)}</span>
+                  `).join("")}
+                </div>
+              </div>
+              ${p.notes ? `<div class="spec-row"><span class="spec-label">Notes / MOQ</span><span class="spec-val">${escapeHtml(p.notes)}</span></div>` : ""}
+            </div>
+
+            ${(p.colors && p.colors.length > 0) ? `
+              <div class="swatch-section">
+                <div class="swatch-title">Available Colors (${p.colors.length})</div>
+                <div class="swatches">
+                  ${p.colors.map(c => `
+                    <span class="swatch-item sw-${idx} ${sel.color === c.name ? "selected" : ""}"
+                      onclick="selectSwatch(${idx}, '${escapeJs(c.name)}', '${escapeJs(c.image || "")}', this)">
+                      <span class="dot" style="background:${escapeHtml(c.hex || "#121417")}"></span>${escapeHtml(c.name)}
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="card-actions">
+              <a class="wa-btn" id="wa-link-${idx}" href="${buildWhatsAppUrl(p, idx)}" target="_blank" rel="noopener">Inquire on WhatsApp</a>
+              <button class="copy-btn" onclick="copySpecs(${idx})" title="Copy Specs">Copy</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  // =========================================================
+  // 6. EDITOR MODE (GitHub API Direct Sync + Auto Image Compression)
+  // =========================================================
+  function getEditorCreds() {
+    try { return JSON.parse(localStorage.getItem("rhw_editor_creds") || "null"); }
+    catch { return null; }
+  }
+
+  function openAdminGate() {
+    document.getElementById("adminModal").classList.add("open");
+    const creds = getEditorCreds();
+    if (creds && creds.token && creds.owner && creds.repo) {
+      showEditorWorkspace();
+    } else {
+      document.getElementById("adminLoginView").style.display = "grid";
+      document.getElementById("adminWorkspace").style.display = "none";
+    }
+  }
+
+  function closeAdmin() {
+    document.getElementById("adminModal").classList.remove("open");
+  }
+
+  function unlockEditor() {
+    const contact = document.getElementById("editorContactInput").value.trim().toLowerCase();
+    const owner = document.getElementById("ghOwnerInput").value.trim();
+    const repo = document.getElementById("ghRepoInput").value.trim();
+    const token = document.getElementById("ghTokenInput").value.trim();
+    const errBox = document.getElementById("loginError");
+
+    const allowedNormalized = ALLOWED_EDITORS.map(e => e.toLowerCase().trim());
+    if (!allowedNormalized.includes(contact)) {
+      errBox.textContent = "Access Denied: This email/phone is not authorized for Editor Mode.";
+      errBox.style.display = "block";
+      return;
+    }
+    if (!owner || !repo || !token) {
+      errBox.textContent = "Please fill GitHub Username, Repository Name, and Personal Access Token.";
+      errBox.style.display = "block";
+      return;
+    }
+
+    errBox.style.display = "none";
+    localStorage.setItem("rhw_editor_creds", JSON.stringify({ contact, owner, repo, token }));
+    showEditorWorkspace();
+  }
+
+  function lockEditor() {
+    localStorage.removeItem("rhw_editor_creds");
+    document.getElementById("adminWorkspace").style.display = "none";
+    document.getElementById("adminLoginView").style.display = "grid";
+  }
+
+  function showEditorWorkspace() {
+    document.getElementById("adminLoginView").style.display = "none";
+    document.getElementById("adminWorkspace").style.display = "grid";
+    document.getElementById("fWhatsappNum").value = whatsappNumber;
+    populateDatalists();
+    if (document.getElementById("viewsEditorList").children.length === 0) addViewRow("Front");
+    renderManageList();
+  }
+
+  function switchAdminTab(tab) {
+    document.getElementById("tabAddBtn").classList.toggle("active", tab === "add");
+    document.getElementById("tabManageBtn").classList.toggle("active", tab === "manage");
+    document.getElementById("adminAddPane").style.display = tab === "add" ? "grid" : "none";
+    document.getElementById("adminManagePane").style.display = tab === "manage" ? "grid" : "none";
+    if (tab === "manage") renderManageList();
+  }
+
+  function populateDatalists() {
+    const cats = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
+    const subs = [...new Set(allProducts.map(p => p.subCategory).filter(Boolean))];
+    document.getElementById("catSuggestions").innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">`).join("");
+    document.getElementById("subSuggestions").innerHTML = subs.map(s => `<option value="${escapeHtml(s)}">`).join("");
+  }
+
+  function addViewRow(defaultLabel = "", existingPath = "") {
+    const list = document.getElementById("viewsEditorList");
+    const div = document.createElement("div");
+    div.className = "dynamic-item view-editor-row";
+    div.innerHTML = `
+      <input type="text" class="v-label" placeholder="View label (e.g. Front, Back)" value="${escapeHtml(defaultLabel)}" style="flex:1; min-width:110px;" />
+      <input type="file" class="v-file" accept="image/*" style="flex:1; min-width:140px;" />
+      <input type="hidden" class="v-existing" value="${escapeHtml(existingPath)}" />
+      <button type="button" class="btn-sm btn-danger" onclick="this.parentElement.remove()">Remove</button>
+      ${existingPath ? `<div style="width:100%; font-size:11px; color:var(--muted);">Current: ${escapeHtml(existingPath)}</div>` : ""}
+    `;
+    list.appendChild(div);
+  }
+
+  function addColorRow(name = "", hex = "#1B2A4A", existingPath = "") {
+    const list = document.getElementById("colorsEditorList");
+    const div = document.createElement("div");
+    div.className = "dynamic-item color-editor-row";
+    div.innerHTML = `
+      <input type="color" class="c-hex" value="${escapeHtml(hex)}" style="width:38px; height:34px; padding:2px; border:none;" />
+      <input type="text" class="c-name" placeholder="Color name" value="${escapeHtml(name)}" style="flex:1; min-width:100px;" />
+      <input type="file" class="c-file" accept="image/*" style="flex:1; min-width:130px;" />
+      <input type="hidden" class="c-existing" value="${escapeHtml(existingPath)}" />
+      <button type="button" class="btn-sm btn-danger" onclick="this.parentElement.remove()">Remove</button>
+      ${existingPath ? `<div style="width:100%; font-size:11px; color:var(--muted);">Current photo: ${escapeHtml(existingPath)}</div>` : ""}
+    `;
+    list.appendChild(div);
+  }
+
+  function resetArticleForm() {
+    document.getElementById("editOriginalIndex").value = "-1";
+    document.getElementById("fId").value = "";
+    document.getElementById("fName").value = "";
+    document.getElementById("fCategory").value = "";
+    document.getElementById("fSubCategory").value = "";
+    document.getElementById("fFabric").value = "";
+    document.getElementById("fGsm").value = "";
+    document.getElementById("fSizes").value = "";
+    document.getElementById("fNotes").value = "";
+    document.getElementById("viewsEditorList").innerHTML = "";
+    document.getElementById("colorsEditorList").innerHTML = "";
+    addViewRow("Front");
+    document.getElementById("saveArticleBtn").textContent = "Save & Publish to Catalog";
+    document.getElementById("cancelEditBtn").style.display = "none";
+  }
+
+  function startEditArticle(idx) {
+    const p = allProducts[idx];
+    if (!p) return;
+    switchAdminTab("add");
+    document.getElementById("editOriginalIndex").value = idx;
+    document.getElementById("fId").value = p.id || "";
+    document.getElementById("fName").value = p.name || "";
+    document.getElementById("fCategory").value = p.category || "";
+    document.getElementById("fSubCategory").value = p.subCategory || "";
+    document.getElementById("fFabric").value = p.fabric || "";
+    document.getElementById("fGsm").value = p.gsm || "";
+    document.getElementById("fSizes").value = (p.sizes || []).join(", ");
+    document.getElementById("fNotes").value = p.notes || "";
+
+    document.getElementById("viewsEditorList").innerHTML = "";
+    (p.views || []).forEach(v => addViewRow(v.label, v.image));
+
+    document.getElementById("colorsEditorList").innerHTML = "";
+    (p.colors || []).forEach(c => addColorRow(c.name, c.hex, c.image || ""));
+
+    document.getElementById("saveArticleBtn").textContent = "Update Article";
+    document.getElementById("cancelEditBtn").style.display = "inline-block";
+  }
+
+  // Compress image on phone before uploading to GitHub
+  function compressImageToBase64(file, maxWidth = 1000, quality = 0.8) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", quality);
+          resolve(dataUrl.split(",")[1]);
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function ghRequest(path, method = "GET", body = null) {
+    const creds = getEditorCreds();
+    const url = `https://api.github.com/repos/${creds.owner}/${creds.repo}/contents/${path}`;
+    const opts = {
+      method,
+      headers: {
+        "Authorization": `Bearer ${creds.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      }
+    };
+    if (body) opts.body = JSON.stringify(body);
+    return fetch(url, opts);
+  }
+
+  async function uploadImageToGitHub(repoPath, base64Content) {
+    let sha = undefined;
+    const check = await ghRequest(repoPath, "GET");
+    if (check.ok) {
+      const existing = await check.json();
+      sha = existing.sha;
+    }
+    const res = await ghRequest(repoPath, "PUT", {
+      message: `Upload ${repoPath}`,
+      content: base64Content,
+      ...(sha ? { sha } : {})
+    });
+    if (!res.ok) throw new Error(`Failed uploading ${repoPath}`);
+  }
+
+  async function deleteGitHubFileIfUnused(repoPath, updatedProducts) {
+    if (!repoPath || !repoPath.startsWith("images/")) return;
+    const stillUsed = updatedProducts.some(prod =>
+      (prod.views || []).some(v => v.image === repoPath) ||
+      (prod.colors || []).some(c => c.image === repoPath)
+    );
+    if (stillUsed) return;
+
+    const check = await ghRequest(repoPath, "GET");
+    if (!check.ok) return;
+    const fileData = await check.json();
+    await ghRequest(repoPath, "DELETE", {
+      message: `Remove unused image ${repoPath}`,
+      sha: fileData.sha
+    });
+  }
+
+  function showAdminStatus(msg) {
+    const el = document.getElementById("adminStatusBanner");
+    el.textContent = msg;
+    el.style.display = "block";
+  }
+
+  function slugify(str) {
+    return (str || "img").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  }
+
+  async function saveArticleToGitHub() {
+    const id = document.getElementById("fId").value.trim();
+    const name = document.getElementById("fName").value.trim();
+    const category = document.getElementById("fCategory").value.trim();
+    const subCategory = document.getElementById("fSubCategory").value.trim();
+    const fabric = document.getElementById("fFabric").value.trim();
+    const gsm = document.getElementById("fGsm").value.trim();
+    const sizes = document.getElementById("fSizes").value.split(",").map(s => s.trim()).filter(Boolean);
+    const notes = document.getElementById("fNotes").value.trim();
+    const editIdx = parseInt(document.getElementById("editOriginalIndex").value, 10);
+
+    if (!id || !name || !category || !fabric || !gsm || sizes.length === 0) {
+      alert("Please fill all required (*) fields.");
+      return;
+    }
+
+    const btn = document.getElementById("saveArticleBtn");
+    btn.disabled = true;
+    btn.textContent = "Compressing & Uploading...";
+
+    try {
+      // 1. Process Views
+      const views = [];
+      const replacedPaths = [];
+      const viewRows = document.querySelectorAll(".view-editor-row");
+      for (const row of viewRows) {
+        const label = row.querySelector(".v-label").value.trim() || "Front";
+        const fileInput = row.querySelector(".v-file");
+        const existingPath = row.querySelector(".v-existing").value.trim();
+
+        if (fileInput.files && fileInput.files[0]) {
+          const autoPath = `images/${slugify(id)}-${slugify(label)}-${Date.now().toString().slice(-4)}.jpg`;
+          const b64 = await compressImageToBase64(fileInput.files[0]);
+          await uploadImageToGitHub(autoPath, b64);
+          views.push({ label, image: autoPath });
+          if (existingPath) replacedPaths.push(existingPath);
+        } else if (existingPath) {
+          views.push({ label, image: existingPath });
+        }
+      }
+
+      if (views.length === 0) {
+        alert("Please attach at least one photo for the article.");
+        btn.disabled = false;
+        btn.textContent = "Save & Publish to Catalog";
+        return;
+      }
+
+      // 2. Process Colors
+      const colors = [];
+      const colorRows = document.querySelectorAll(".color-editor-row");
+      for (const row of colorRows) {
+        const cName = row.querySelector(".c-name").value.trim();
+        const cHex = row.querySelector(".c-hex").value;
+        const cFile = row.querySelector(".c-file");
+        const existingPath = row.querySelector(".c-existing").value.trim();
+        if (!cName) continue;
+
+        let finalColorImg = existingPath;
+        if (cFile.files && cFile.files[0]) {
+          const autoPath = `images/${slugify(id)}-color-${slugify(cName)}-${Date.now().toString().slice(-4)}.jpg`;
+          const b64 = await compressImageToBase64(cFile.files[0]);
+          await uploadImageToGitHub(autoPath, b64);
+          finalColorImg = autoPath;
+          if (existingPath) replacedPaths.push(existingPath);
+        }
+        colors.push({ name: cName, hex: cHex, image: finalColorImg });
+      }
+
+      // 3. Fetch fresh products.json SHA to prevent conflicts
+      const freshRes = await ghRequest("products.json", "GET");
+      const freshMeta = await freshRes.json();
+      const freshData = JSON.parse(decodeURIComponent(escape(atob(freshMeta.content.replace(/\n/g, "")))));
+
+      const newArticle = { id, name, category, subCategory, fabric, gsm, sizes, notes, views, colors };
+      if (editIdx >= 0 && editIdx < freshData.products.length) {
+        freshData.products[editIdx] = newArticle;
+      } else {
+        freshData.products.unshift(newArticle);
+      }
+
+      const encodedJson = btoa(unescape(encodeURIComponent(JSON.stringify(freshData, null, 2))));
+      const saveRes = await ghRequest("products.json", "PUT", {
+        message: `${editIdx >= 0 ? "Update" : "Add"} article ${id}`,
+        content: encodedJson,
+        sha: freshMeta.sha
+      });
+
+      if (!saveRes.ok) throw new Error("Conflict while saving products.json. Please retry.");
+
+      // Cleanup replaced images
+      for (const oldPath of replacedPaths) {
+        await deleteGitHubFileIfUnused(oldPath, freshData.products);
+      }
+
+      allProducts = freshData.products;
+      renderCategories();
+      renderGrid();
+      populateDatalists();
+      resetArticleForm();
+      showAdminStatus("✓ Saved to GitHub! Live catalog updates for buyers in ~45 seconds.");
+    } catch (err) {
+      alert("Error: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Save & Publish to Catalog";
+    }
+  }
+
+  function renderManageList() {
+    document.getElementById("manageTotalCount").textContent = allProducts.length;
+    const list = document.getElementById("manageItemsList");
+    if (allProducts.length === 0) {
+      list.innerHTML = '<div style="font-size:13px; color:var(--muted);">No articles yet.</div>';
+      return;
+    }
+    list.innerHTML = allProducts.map((p, idx) => `
+      <div class="manage-row">
+        <div>
+          <strong>${escapeHtml(p.id)}</strong> — ${escapeHtml(p.name)}
+          <div style="font-size:11px; color:var(--muted);">${escapeHtml(p.category)}${p.subCategory ? " • " + escapeHtml(p.subCategory) : ""}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-sm" onclick="startEditArticle(${idx})">Edit</button>
+          <button class="btn-sm btn-danger" onclick="deleteArticle(${idx})">Delete</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function deleteArticle(idx) {
+    const target = allProducts[idx];
+    if (!target || !confirm(`Delete ${target.id} (${target.name})?`)) return;
+
+    try {
+      showAdminStatus("Deleting article & cleaning unused images...");
+      const freshRes = await ghRequest("products.json", "GET");
+      const freshMeta = await freshRes.json();
+      const freshData = JSON.parse(decodeURIComponent(escape(atob(freshMeta.content.replace(/\n/g, "")))));
+
+      const removed = freshData.products.splice(idx, 1)[0];
+      const encodedJson = btoa(unescape(encodeURIComponent(JSON.stringify(freshData, null, 2))));
+
+      await ghRequest("products.json", "PUT", {
+        message: `Delete article ${removed.id}`,
+        content: encodedJson,
+        sha: freshMeta.sha
+      });
+
+      const oldImages = [
+        ...(removed.views || []).map(v => v.image),
+        ...(removed.colors || []).map(c => c.image)
+      ].filter(Boolean);
+
+      for (const imgPath of oldImages) {
+        await deleteGitHubFileIfUnused(imgPath, freshData.products);
+      }
+
+      allProducts = freshData.products;
+      renderCategories();
+      renderGrid();
+      renderManageList();
+      showAdminStatus("✓ Article deleted. Live catalog updates in ~45 seconds.");
+    } catch (err) {
+      alert("Delete failed: " + err.message);
+    }
+  }
+
+  async function saveWhatsappNumber() {
+    const num = document.getElementById("fWhatsappNum").value.trim().replace(/\D/g, "");
+    try {
+      const freshRes = await ghRequest("products.json", "GET");
+      const freshMeta = await freshRes.json();
+      const freshData = JSON.parse(decodeURIComponent(escape(atob(freshMeta.content.replace(/\n/g, "")))));
+      freshData.whatsappNumber = num;
+
+      const encodedJson = btoa(unescape(encodeURIComponent(JSON.stringify(freshData, null, 2))));
+      await ghRequest("products.json", "PUT", {
+        message: "Update WhatsApp inquiry number",
+        content: encodedJson,
+        sha: freshMeta.sha
+      });
+      whatsappNumber = num;
+      renderGrid();
+      showAdminStatus("✓ WhatsApp number saved!");
+    } catch (err) {
+      alert("Failed to update WhatsApp number: " + err.message);
+    }
+  }
+
+  async function bulkRename(field) {
+    const oldVal = document.getElementById("renameOldVal").value.trim();
+    const newVal = document.getElementById("renameNewVal").value.trim();
+    if (!oldVal || !newVal) return alert("Enter both old and new names.");
+
+    try {
+      const freshRes = await ghRequest("products.json", "GET");
+      const freshMeta = await freshRes.json();
+      const freshData = JSON.parse(decodeURIComponent(escape(atob(freshMeta.content.replace(/\n/g, "")))));
+
+      let count = 0;
+      freshData.products.forEach(p => {
+        if (p[field] === oldVal) {
+          p[field] = newVal;
+          count++;
+        }
+      });
+
+      if (count === 0) return alert(`No articles found with ${field} = "${oldVal}".`);
+
+      const encodedJson = btoa(unescape(encodeURIComponent(JSON.stringify(freshData, null, 2))));
+      await ghRequest("products.json", "PUT", {
+        message: `Bulk rename ${field}: ${oldVal} -> ${newVal}`,
+        content: encodedJson,
+        sha: freshMeta.sha
+      });
+
+      allProducts = freshData.products;
+      renderCategories();
+      renderGrid();
+      renderManageList();
+      showAdminStatus(`✓ Renamed "${oldVal}" to "${newVal}" across ${count} article(s).`);
+    } catch (err) {
+      alert("Rename failed: " + err.message);
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function escapeJs(str) {
+    return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  }
+
+  // Register Service Worker
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => {
+          document.getElementById("offlineStatus").textContent = "✓ Saved for Offline Viewing";
+        })
+        .catch(() => {});
+    });
+  }
+
+  init();
+</script>
+</body>
+</html>
