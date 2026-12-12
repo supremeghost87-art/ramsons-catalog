@@ -1,32 +1,4 @@
 {
   "whatsappNumber": "9216407823",
-  "products": [
-    {
-      "id": "ITEM-01",
-      "name": "Sample Article Name",
-      "category": "Main Category",
-      "subCategory": "Sub Category",
-      "fabric": "Fabric Type",
-      "gsm": "200 GSM",
-      "sizes": [
-        "M",
-        "L",
-        "XL"
-      ],
-      "notes": "",
-      "views": [
-        {
-          "label": "Front",
-          "image": "images/ITEM-01-front.jpg"
-        }
-      ],
-      "colors": [
-        {
-          "name": "Navy",
-          "hex": "#1B2A4A",
-          "image": ""
-        }
-      ]
-    }
-  ]
+  "products": []
 }
