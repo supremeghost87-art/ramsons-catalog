@@ -26,12 +26,14 @@
       --bg: #F6F4EF;
       --surface: #FFFFFF;
       --ink: #121417;
+      --ink-soft: #1B1E24;
       --muted: #646973;
-      --accent: #B48A3E;
+      --accent: #C5A059;
+      --accent-dark: #A6823C;
       --accent-soft: #FBF6EC;
       --border: #E5E0D6;
       --photo-bg: #EFECE6;
-      --whatsapp: #1E7E48;
+      --whatsapp: #1E9E54;
       --danger: #B91C1C;
     }
 
@@ -43,49 +45,50 @@
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 86px;
+      padding-bottom: 84px;
     }
 
-    /* Top Bar */
+    /* Dark Charcoal & Gold Top Header (Matches Mockup) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: var(--ink);
+      color: #FFFFFF;
+      border-bottom: 1.5px solid var(--accent);
     }
 
     .topbar-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       cursor: pointer;
       text-decoration: none;
-      color: var(--ink);
+      color: #FFFFFF;
     }
 
     .r-crest {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: var(--ink);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #22262E 0%, #121417 100%);
       color: var(--accent);
-      border: 1px solid var(--accent);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.22);
       display: grid;
       place-items: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -93,43 +96,40 @@
     .brand-title-wrap {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .brand-name {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 19px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.8px;
+      color: var(--accent);
     }
 
     .brand-sub {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--muted);
-      font-weight: 600;
+      font-size: 11px;
+      color: #D1D5DB;
+      font-weight: 500;
     }
 
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 18px;
-      font-size: 13px;
-      font-weight: 600;
+      gap: 20px;
     }
 
     .nav-link-btn {
       background: none;
       border: none;
-      color: var(--ink);
+      color: #E5E7EB;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .nav-link-btn:hover { color: var(--accent); }
@@ -137,18 +137,17 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .icon-btn {
+    .icon-btn-dark {
       width: 36px;
       height: 36px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #FFFFFF;
       font-size: 14px;
-      font-weight: 700;
       cursor: pointer;
       position: relative;
       display: grid;
@@ -164,7 +163,7 @@
       padding: 0 4px;
       border-radius: 99px;
       background: var(--accent);
-      color: #FFFFFF;
+      color: var(--ink);
       font-size: 10px;
       font-weight: 700;
       display: none;
@@ -175,10 +174,10 @@
     .badge-dot.has-items { display: inline-flex; }
 
     .owner-btn {
-      background: var(--ink);
-      color: #FFFFFF;
+      background: rgba(197, 160, 89, 0.12);
+      color: var(--accent);
       border: 1px solid var(--accent);
-      padding: 8px 12px;
+      padding: 8px 14px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
@@ -186,15 +185,18 @@
       white-space: nowrap;
     }
 
-    .owner-btn:hover { background: var(--accent); }
+    .owner-btn:hover {
+      background: var(--accent);
+      color: var(--ink);
+    }
 
-    /* Sub-ribbon: Greeting + Offline Status */
+    /* Warm Light Sub-Ribbon (Matches Mockup) */
     .greeting-strip {
-      background: var(--ink);
-      color: #E5E7EB;
+      background: var(--bg);
+      color: var(--muted);
       font-size: 11px;
-      padding: 6px 16px;
-      border-bottom: 2px solid var(--accent);
+      padding: 8px 18px;
+      border-bottom: 1px solid var(--border);
     }
 
     .greeting-strip-inner {
@@ -208,17 +210,26 @@
     }
 
     .greeting-text {
-      color: var(--accent);
-      font-weight: 700;
-      letter-spacing: 1.5px;
+      color: #4B5563;
+      font-weight: 600;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
     }
 
-    /* Search & Filter Bar */
+    .offline-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      color: #374151;
+    }
+
+    /* Search Bar */
     .search-band {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 10px 18px;
       display: none;
     }
 
@@ -244,88 +255,101 @@
 
     .search-band input:focus { border-color: var(--accent); }
 
-    /* Container */
+    /* Main Container */
     .container {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 18px 16px;
+      padding: 18px 18px;
     }
 
-    /* Hero Banner */
+    /* Hero Banner With Visual Panel */
     .hero {
-      background: linear-gradient(120deg, #16191E 0%, #242933 65%, #16191E 100%);
+      background: linear-gradient(110deg, #121417 0%, #1C2026 58%, #262A32 100%);
       color: #FFFFFF;
       border-radius: 14px;
-      padding: 24px 20px;
-      border: 1px solid rgba(180, 138, 62, 0.45);
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.35);
       display: grid;
-      gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(18, 20, 23, 0.08);
     }
 
-    .hero-kicker {
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
+    .hero-copy {
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
     }
 
     .hero h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 32px;
-      line-height: 1.1;
+      font-size: 30px;
+      line-height: 1.12;
       font-weight: 700;
+      color: #FFFFFF;
     }
 
     .hero p {
       font-size: 13px;
       color: #D1D5DB;
-      max-width: 540px;
     }
 
     .hero-cta-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      padding-top: 4px;
+      padding-top: 6px;
     }
 
-    .btn-gold {
-      background: var(--accent);
-      color: #FFFFFF;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-outline-light {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 10px 16px;
+    .btn-gold-outline {
+      background: rgba(197, 160, 89, 0.14);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    /* Trust Badges Strip (Mobile & Desktop) */
+    .btn-gold-outline:hover {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .hero-visual {
+      background: #1B1E24;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      display: block;
+      opacity: 0.92;
+    }
+
+    /* Mobile Trust Strip */
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .trust-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -333,11 +357,7 @@
       font-weight: 600;
     }
 
-    .trust-icon {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 14px;
-    }
+    .trust-icon { color: var(--accent-dark); font-weight: 700; }
 
     /* Section Headings */
     .sec-head {
@@ -350,7 +370,7 @@
 
     .sec-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--ink);
     }
@@ -358,80 +378,80 @@
     .sec-link {
       background: none;
       border: none;
-      color: var(--accent);
+      color: var(--accent-dark);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: underline;
     }
 
-    /* Category Strip & Tiles (2D Flat-Lay Friendly) */
+    /* Compact Horizontal Category Strip (Matches Mockup) */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 24px;
     }
 
-    .cat-tile {
+    .cat-pill-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s ease;
-    }
-
-    .cat-tile:hover { border-color: var(--accent); }
-
-    .cat-thumb {
-      background: var(--photo-bg);
-      aspect-ratio: 4 / 3;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .cat-thumb img {
+    .cat-pill-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(18, 20, 23, 0.05);
+    }
+
+    .cat-mini-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--photo-bg);
+      padding: 4px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .cat-mini-thumb img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
     }
 
-    .cat-placeholder-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(180, 138, 62, 0.35);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
+    .cat-svg-icon {
+      width: 24px;
+      height: 24px;
+      color: #2B303A;
+    }
+
+    .cat-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cat-meta-title {
+      font-size: 13px;
       font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .cat-info {
-      padding: 10px 12px 12px;
-    }
-
-    .cat-name-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .cat-subs {
-      font-size: 11px;
+    .cat-meta-sub {
+      font-size: 10px;
       color: var(--muted);
-      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Filter Pills */
@@ -463,7 +483,7 @@
       border-color: var(--ink);
     }
 
-    /* Product Cards (Designed for 2D Flat-Lay & Folded Photos) */
+    /* Product Cards (Matches Mockup) */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -483,7 +503,7 @@
       position: relative;
       background: var(--photo-bg);
       aspect-ratio: 1 / 1;
-      padding: 12px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -499,46 +519,47 @@
 
     .prod-id-tag {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(18, 20, 23, 0.86);
+      top: 9px;
+      left: 9px;
+      background: var(--ink);
       color: #FFFFFF;
       font-size: 10px;
       font-weight: 700;
       padding: 3px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.6px;
+      border-radius: 5px;
+      letter-spacing: 0.5px;
     }
 
     .save-btn {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      bottom: 9px;
+      right: 9px;
       width: 28px;
       height: 28px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.94);
+      background: #FFFFFF;
       color: var(--ink);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       display: grid;
       place-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
     .save-btn.saved {
       background: var(--accent);
-      color: #FFFFFF;
+      color: var(--ink);
       border-color: var(--accent);
     }
 
     .prod-body {
-      padding: 11px 12px 13px;
+      padding: 11px 12px 12px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
-      gap: 6px;
+      gap: 5px;
     }
 
     .prod-title {
@@ -562,10 +583,10 @@
     }
 
     .mini-dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(0, 0, 0, 0.25);
     }
 
     .prod-card-foot {
@@ -580,27 +601,33 @@
       padding: 7px 8px;
       border-radius: 7px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
 
+    .btn-detail:hover { border-color: var(--ink); }
+
     .btn-wa-mini {
       padding: 7px 10px;
       border-radius: 7px;
-      border: none;
-      background: var(--ink);
-      color: #FFFFFF;
+      border: 1px solid #B7E4C7;
+      background: #ECFDF3;
+      color: var(--whatsapp);
       font-size: 11px;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      gap: 4px;
     }
 
-    .btn-wa-mini:hover { background: var(--whatsapp); }
+    .btn-wa-mini:hover {
+      background: var(--whatsapp);
+      color: #FFFFFF;
+    }
 
     /* Product Detail View */
     .detail-box {
@@ -627,7 +654,6 @@
       align-items: center;
       justify-content: center;
       cursor: zoom-in;
-      position: relative;
     }
 
     .detail-main-img-wrap img {
@@ -665,12 +691,7 @@
     }
 
     .thumb-box.active { border: 2px solid var(--ink); }
-
-    .thumb-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .thumb-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     .detail-info {
       padding: 18px;
@@ -764,11 +785,7 @@
       place-items: center;
     }
 
-    .shortlist-thumb img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .shortlist-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     .qty-box {
       display: inline-flex;
@@ -788,11 +805,7 @@
       cursor: pointer;
     }
 
-    .qty-box span {
-      padding: 0 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .qty-box span { padding: 0 8px; font-size: 12px; font-weight: 700; }
 
     .shortlist-summary {
       background: var(--surface);
@@ -804,7 +817,7 @@
       margin-top: 14px;
     }
 
-    /* Bottom Navigation Bar (Mobile First) */
+    /* Bottom Navigation Bar (Mobile) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -835,9 +848,9 @@
 
     .bnav-btn span.bnav-icon { font-size: 16px; line-height: 1.1; }
     .bnav-btn.active { color: var(--ink); font-weight: 700; }
-    .bnav-btn.active span.bnav-icon { color: var(--accent); }
+    .bnav-btn.active span.bnav-icon { color: var(--accent-dark); }
 
-    /* Modals (Zoom & Editor) */
+    /* Modals */
     .modal {
       display: none;
       position: fixed;
@@ -892,11 +905,7 @@
       overflow: auto;
     }
 
-    .zoom-stage img {
-      max-width: 100%;
-      max-height: 68vh;
-      object-fit: contain;
-    }
+    .zoom-stage img { max-width: 100%; max-height: 68vh; object-fit: contain; }
 
     .admin-body { padding: 18px; display: grid; gap: 14px; }
     .admin-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
@@ -972,33 +981,31 @@
 
     .empty-box {
       text-align: center;
-      padding: 44px 18px;
+      padding: 38px 18px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       color: var(--muted);
     }
 
-    /* Desktop / Laptop Enhancements */
+    /* Desktop / Laptop Enhancements (Matches Mockup) */
     @media (min-width: 768px) {
-      body { padding-bottom: 32px; }
+      body { padding-bottom: 36px; }
       .bottom-nav { display: none; }
       .desktop-nav { display: flex; }
+      .trust-strip { display: none; }
 
       .hero {
-        padding: 36px 36px;
-        grid-template-columns: 1.3fr 0.7fr;
-        align-items: center;
+        grid-template-columns: 1.25fr 0.75fr;
+        min-height: 210px;
       }
 
-      .hero h1 { font-size: 42px; }
-
-      .trust-strip {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .hero-copy { padding: 32px 36px; }
+      .hero h1 { font-size: 38px; }
 
       .cat-grid {
         grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
       }
 
       .products-grid {
@@ -1015,41 +1022,40 @@
 </head>
 <body>
 
-  <!-- Top Navigation Header -->
+  <!-- Dark Charcoal & Gold Header -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand-lockup" onclick="navigateTo('home')">
         <div class="r-crest">R</div>
         <div class="brand-title-wrap">
-          <span class="brand-name">RAMSONS</span>
-          <span class="brand-sub">Hosiery Works</span>
+          <span class="brand-name">RAMSONS HOSIERY WORKS</span>
+          <span class="brand-sub">Product Catalogue</span>
         </div>
       </a>
 
       <nav class="desktop-nav">
-        <button class="nav-link-btn" onclick="navigateTo('home')">Home</button>
-        <button class="nav-link-btn" onclick="navigateTo('categories')">Categories</button>
-        <button class="nav-link-btn" onclick="navigateTo('listing', 'All', 'All')">All Articles</button>
+        <button class="nav-link-btn" onclick="navigateTo('categories')">&#9783; Categories</button>
         <button class="nav-link-btn" onclick="navigateTo('shortlist')">
-          Shortlist <span class="badge-dot" id="deskShortlistBadge">0</span>
+          &#9825; Shortlist <span class="badge-dot" id="deskShortlistBadge">0</span>
         </button>
+        <button class="nav-link-btn" onclick="toggleSearchBand()">&#128269; Search</button>
       </nav>
 
       <div class="top-actions">
-        <button class="icon-btn" onclick="toggleSearchBand()" title="Search Catalog">&#128269;</button>
-        <button class="icon-btn" onclick="navigateTo('shortlist')" title="Shortlist">
-          &#128203;
+        <button class="icon-btn-dark" onclick="toggleSearchBand()" title="Search Catalog">&#128269;</button>
+        <button class="icon-btn-dark" onclick="navigateTo('shortlist')" title="Shortlist">
+          &#9825;
           <span class="badge-dot" id="topShortlistBadge">0</span>
         </button>
-        <button class="owner-btn" onclick="openAdminGate()">Add / Manage</button>
+        <button class="owner-btn" onclick="openAdminGate()">Manage (Owner)</button>
       </div>
     </div>
 
-    <!-- Greeting & Offline Indicator -->
+    <!-- Greeting & Offline Bar -->
     <div class="greeting-strip">
       <div class="greeting-strip-inner">
-        <span class="greeting-text" id="dynamicGreeting">GOOD MORNING, VALUED PARTNER</span>
-        <span id="offlineStatus">Trade Catalog • Ready</span>
+        <span class="greeting-text" id="dynamicGreeting">GOOD AFTERNOON, VALUED PARTNER</span>
+        <span class="offline-pill" id="offlineStatus">&#10003; Saved for Offline Viewing</span>
       </div>
     </div>
 
@@ -1062,10 +1068,10 @@
     </div>
   </header>
 
-  <!-- Main Multi-View Container -->
+  <!-- Main View -->
   <main class="container" id="appView"></main>
 
-  <!-- Mobile Bottom Navigation Bar -->
+  <!-- Mobile Bottom Bar -->
   <nav class="bottom-nav">
     <button class="bnav-btn active" id="bnav-home" onclick="navigateTo('home')">
       <span class="bnav-icon">&#8962;</span>
@@ -1080,7 +1086,7 @@
       <span>Search</span>
     </button>
     <button class="bnav-btn" id="bnav-shortlist" onclick="navigateTo('shortlist')">
-      <span class="bnav-icon">&#128203;</span>
+      <span class="bnav-icon">&#9825;</span>
       <span>Shortlist</span>
       <span class="badge-dot" id="mobShortlistBadge">0</span>
     </button>
@@ -1103,7 +1109,7 @@
     </div>
   </div>
 
-  <!-- Editor Add / Manage Modal -->
+  <!-- Editor Modal -->
   <div class="modal" id="adminModal" onclick="if(event.target===this) closeAdmin()">
     <div class="modal-box">
       <div class="modal-header">
@@ -1111,7 +1117,6 @@
         <button class="modal-close" onclick="closeAdmin()">&times;</button>
       </div>
 
-      <!-- Step 1: Allow-List & GitHub Token Login -->
       <div class="admin-body" id="adminLoginView">
         <p style="font-size:13px; color:var(--muted);">
           Buyers browse freely without signing in. Authorized editors enter an approved email/phone and GitHub Fine-Grained Token to publish directly to <code>ramsons-catalog</code>.
@@ -1136,7 +1141,6 @@
         <button class="btn-primary" onclick="unlockEditor()">Unlock Editor Access</button>
       </div>
 
-      <!-- Step 2: Unlocked Editor Workspace -->
       <div class="admin-body" id="adminWorkspace" style="display:none;">
         <div class="admin-tabs">
           <button class="pill active" id="tabAddBtn" onclick="switchAdminTab('add')">+ Add / Edit Article</button>
@@ -1146,7 +1150,6 @@
 
         <div id="adminStatusBanner" class="notice" style="display:none;"></div>
 
-        <!-- Add / Edit Form -->
         <div id="adminAddPane" style="display:grid; gap:12px;">
           <input type="hidden" id="editOriginalIndex" value="-1" />
 
@@ -1157,7 +1160,7 @@
             </div>
             <div class="field">
               <label>Article Name *</label>
-              <input type="text" id="fName" placeholder="e.g. Basic Round Neck Tee" />
+              <input type="text" id="fName" placeholder="e.g. Spun Rice Knit Polo" />
             </div>
           </div>
 
@@ -1177,11 +1180,11 @@
           <div class="row-2">
             <div class="field">
               <label>Fabric Type *</label>
-              <input type="text" id="fFabric" placeholder="e.g. 100% Cotton" />
+              <input type="text" id="fFabric" placeholder="e.g. Spun Rice Knit" />
             </div>
             <div class="field">
               <label>GSM *</label>
-              <input type="text" id="fGsm" placeholder="e.g. 180 GSM" />
+              <input type="text" id="fGsm" placeholder="e.g. 220 GSM" />
             </div>
           </div>
 
@@ -1192,7 +1195,7 @@
             </div>
             <div class="field">
               <label>Available Sizes (comma separated) *</label>
-              <input type="text" id="fSizes" placeholder="S, M, L, XL, XXL" />
+              <input type="text" id="fSizes" placeholder="M, L, XL, XXL" />
             </div>
           </div>
 
@@ -1202,7 +1205,7 @@
           </div>
 
           <div class="field">
-            <label>2D Photos / Views (Only uploaded views appear on detail page)</label>
+            <label>2D Photos / Views</label>
             <div class="dynamic-list" id="viewsEditorList"></div>
             <button type="button" class="btn-sm" onclick="addViewRow()">+ Add View (Front / Back / Fabric Detail)</button>
           </div>
@@ -1219,7 +1222,6 @@
           </div>
         </div>
 
-        <!-- Manage Existing Articles & Settings -->
         <div id="adminManagePane" style="display:none; gap:14px;">
           <div class="field">
             <label>WhatsApp Inquiry Number (with country code 91, no +)</label>
@@ -1251,28 +1253,35 @@
   </div>
 
   <script>
-    // =========================================================
-    // ALLOWED EDITORS ALLOW-LIST (Add emails & numbers separated by commas)
-    // =========================================================
     const ALLOWED_EDITORS = [
-      "owner1@ramsonshosiery.com",
-      "owner2@ramsonshosiery.com",
-      "9800000000",
-      "9800000001"
+      "bhavikberi18@gmail.com",
+      "supremeghost87@gmail.com",
+      "mgknitworld@gmail.com",
+      "9803767823",
+      "9216407823"
     ];
 
+    const CATEGORY_SVGS = {
+      "T-Shirts": '<svg class="cat-svg-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3L21 6.5l-2.5 3.5-2.5-1.5V20H8V8.5L5.5 10 3 6.5 7.5 3h2.2a2.5 2.5 0 0 0 4.6 0h2.2z"/></svg>',
+      "Lowers": '<svg class="cat-svg-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10l1.5 18h-4.2L12 10.5 9.7 21H5.5L7 3z"/></svg>',
+      "Knickers": '<svg class="cat-svg-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v4.5c-3.5.8-6 3.5-6.5 7.5h-3C10 14 7.5 11.3 4 10.5V6z"/></svg>',
+      "Tracksuits": '<svg class="cat-svg-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3l4 3.5-2 3-2-1.2V20H8V8.3L6 9.5l-2-3L8 3h8zm-4 1v15"/></svg>',
+      "Sportswear": '<svg class="cat-svg-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3h7l3.5 4-2.2 2.8-1.8-1.2V20H9V8.6L7.2 9.8 5 7l3.5-4z"/></svg>',
+      "Winterwear": '<svg class="cat-svg-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a3.5 3.5 0 0 1 3.2 2.1L20 7.2l-2 3.3-2-1.3V21H8V9.2l-2 1.3-2-3.3 4.8-3.1A3.5 3.5 0 0 1 12 2z"/></svg>'
+    };
+
     const DEFAULT_CATEGORIES = [
-      { name: "T-Shirts", subs: "Round Neck, Polo Neck, V-Neck, Sports" },
-      { name: "Lowers", subs: "Regular, Super Poly, Sports, Joggers" },
-      { name: "Knickers", subs: "Briefs, Trunks, Boxers, Cotton" },
-      { name: "Tracksuits", subs: "Two-Piece, Sports, Casual, Winter" },
-      { name: "Sportswear", subs: "Gym Wear, Performance, Training" },
-      { name: "Winterwear", subs: "Hoodies, Sweatshirts, Winter Lowers" }
+      { name: "T-Shirts", subs: "Round Neck, Polo, V-Neck" },
+      { name: "Lowers", subs: "Regular, Super Poly, Joggers" },
+      { name: "Knickers", subs: "Briefs, Trunks, Cotton" },
+      { name: "Tracksuits", subs: "Two-Piece, Sports, Winter" },
+      { name: "Sportswear", subs: "Gym, Training, Dri-Fit" },
+      { name: "Winterwear", subs: "Hoodies, Sweatshirts" }
     ];
 
     let allProducts = [];
     let whatsappNumber = "";
-    let currentScreen = "home"; // home | categories | listing | detail | shortlist
+    let currentScreen = "home";
     let activeCategory = "All";
     let activeSubCategory = "All";
     let activeDetailIdx = 0;
@@ -1280,7 +1289,7 @@
     let selectedDetailColor = "";
     let selectedDetailSize = "";
     let searchQuery = "";
-    let shortlist = []; // [{ idx, id, name, fabric, gsm, color, size, qty }]
+    let shortlist = [];
 
     function setGreeting() {
       const hr = new Date().getHours();
@@ -1331,9 +1340,7 @@
     function toggleSearchBand() {
       const band = document.getElementById("searchBand");
       band.classList.toggle("visible");
-      if (band.classList.contains("visible")) {
-        document.getElementById("searchInput").focus();
-      }
+      if (band.classList.contains("visible")) document.getElementById("searchInput").focus();
     }
 
     function focusMobileSearch() {
@@ -1379,8 +1386,7 @@
 
       return Array.from(map.values()).map(item => ({
         name: item.name,
-        subText: Array.from(item.subs).slice(0, 4).join(", "),
-        subsList: Array.from(item.subs),
+        subText: Array.from(item.subs).slice(0, 3).join(", "),
         count: item.count,
         img: item.img
       }));
@@ -1388,17 +1394,11 @@
 
     function renderApp() {
       const view = document.getElementById("appView");
-      if (currentScreen === "categories") {
-        view.innerHTML = renderCategoriesScreen();
-      } else if (currentScreen === "listing") {
-        view.innerHTML = renderListingScreen();
-      } else if (currentScreen === "detail") {
-        view.innerHTML = renderDetailScreen();
-      } else if (currentScreen === "shortlist") {
-        view.innerHTML = renderShortlistScreen();
-      } else {
-        view.innerHTML = renderHomeScreen();
-      }
+      if (currentScreen === "categories") view.innerHTML = renderCategoriesScreen();
+      else if (currentScreen === "listing") view.innerHTML = renderListingScreen();
+      else if (currentScreen === "detail") view.innerHTML = renderDetailScreen();
+      else if (currentScreen === "shortlist") view.innerHTML = renderShortlistScreen();
+      else view.innerHTML = renderHomeScreen();
     }
 
     function renderHomeScreen() {
@@ -1407,19 +1407,15 @@
 
       return `
         <section class="hero">
-          <div>
-            <div class="hero-kicker">Ramsons Hosiery Works</div>
+          <div class="hero-copy">
             <h1>Manufacturer of Quality Knitwear</h1>
-            <p>Direct wholesale catalog for T-Shirts, Lowers, Knickers, Tracksuits, Sportswear, and Winterwear. View fabric specs and send inquiries straight on WhatsApp.</p>
+            <p>T-Shirts &bull; Lowers &bull; Knickers &bull; Tracksuits &bull; Sportswear</p>
             <div class="hero-cta-row">
-              <button class="btn-gold" onclick="navigateTo('listing', 'All', 'All')">Explore Collection &rarr;</button>
-              <button class="btn-outline-light" onclick="navigateTo('categories')">Browse Categories</button>
+              <button class="btn-gold-outline" onclick="navigateTo('listing', 'All', 'All')">Explore Collection &rarr;</button>
             </div>
           </div>
-          <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(180,138,62,0.3); border-radius:12px; padding:16px; display:grid; gap:6px;">
-            <div style="font-size:11px; color:var(--accent); font-weight:700; letter-spacing:1.2px; text-transform:uppercase;">Catalog Status</div>
-            <div style="font-size:22px; font-weight:700;">${allProducts.length} Active Article${allProducts.length === 1 ? "" : "s"}</div>
-            <div style="font-size:12px; color:#D1D5DB;">Tap <strong>Add / Manage</strong> anytime to publish new 2D garment photos and specs from your phone.</div>
+          <div class="hero-visual">
+            <img src="images/preview-banner.jpg" alt="Ramsons Hosiery Works Knitwear" onerror="this.style.display='none'" />
           </div>
         </section>
 
@@ -1432,23 +1428,20 @@
 
         <div class="sec-head">
           <h2 class="sec-title">Shop by Category</h2>
-          <button class="sec-link" onclick="navigateTo('categories')">All Categories</button>
+          <button class="sec-link" onclick="navigateTo('categories')">All Categories &rarr;</button>
         </div>
         <section class="cat-grid">
           ${cats.map(c => `
-            <div class="cat-tile" onclick="navigateTo('listing', '${escapeJs(c.name)}', 'All')">
-              <div class="cat-thumb">
+            <div class="cat-pill-card" onclick="navigateTo('listing', '${escapeJs(c.name)}', 'All')">
+              <div class="cat-mini-thumb">
                 ${c.img
                   ? `<img src="${escapeHtml(c.img)}" alt="${escapeHtml(c.name)}" loading="lazy" />`
-                  : `<div class="cat-placeholder-box">${escapeHtml(c.name.slice(0, 1))}</div>`
+                  : (CATEGORY_SVGS[c.name] || `<strong style="color:var(--accent-dark);">${escapeHtml(c.name.slice(0, 1))}</strong>`)
                 }
               </div>
-              <div class="cat-info">
-                <div class="cat-name-row">
-                  <span>${escapeHtml(c.name)}</span>
-                  <span style="color:var(--muted);">&rsaquo;</span>
-                </div>
-                <div class="cat-subs">${escapeHtml(c.subText || `${c.count} articles`)}</div>
+              <div class="cat-meta">
+                <div class="cat-meta-title">${escapeHtml(c.name)}</div>
+                <div class="cat-meta-sub">${escapeHtml(c.subText || `${c.count} items`)}</div>
               </div>
             </div>
           `).join("")}
@@ -1456,11 +1449,11 @@
 
         <div class="sec-head">
           <h2 class="sec-title">Featured Articles</h2>
-          <button class="sec-link" onclick="navigateTo('listing', 'All', 'All')">View All Articles &rarr;</button>
+          <button class="sec-link" onclick="navigateTo('listing', 'All', 'All')">View All &rarr;</button>
         </div>
         ${featured.length > 0
           ? `<section class="products-grid">${featured.map((p, idx) => renderProductCard(p, idx)).join("")}</section>`
-          : `<div class="empty-box">No articles published yet. Tap <strong>Add / Manage</strong> to add your first garment article.</div>`
+          : `<div class="empty-box">No articles published yet. Tap <strong>Manage (Owner)</strong> to upload your first 2D garment photo.</div>`
         }
       `;
     }
@@ -1476,9 +1469,17 @@
           ${cats.map(c => `
             <div class="manage-row" style="cursor:pointer; background:var(--surface); padding:14px;"
               onclick="navigateTo('listing', '${escapeJs(c.name)}', 'All')">
-              <div>
-                <div style="font-size:15px; font-weight:700;">${escapeHtml(c.name)}</div>
-                <div style="font-size:12px; color:var(--muted);">${escapeHtml(c.subText || "Wholesale Range")}</div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="cat-mini-thumb">
+                  ${c.img
+                    ? `<img src="${escapeHtml(c.img)}" alt="${escapeHtml(c.name)}" />`
+                    : (CATEGORY_SVGS[c.name] || `<strong>${escapeHtml(c.name.slice(0, 1))}</strong>`)
+                  }
+                </div>
+                <div>
+                  <div style="font-size:15px; font-weight:700;">${escapeHtml(c.name)}</div>
+                  <div style="font-size:12px; color:var(--muted);">${escapeHtml(c.subText || "Wholesale Range")}</div>
+                </div>
               </div>
               <div style="display:flex; align-items:center; gap:10px;">
                 <span class="pill">${c.count} item${c.count === 1 ? "" : "s"}</span>
@@ -1660,7 +1661,7 @@
 
           <div class="detail-info">
             <div>
-              <div style="font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:1px;">
+              <div style="font-size:11px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:1px;">
                 ${escapeHtml(p.id)} &bull; ${escapeHtml(p.category || "")}${p.subCategory ? " &bull; " + escapeHtml(p.subCategory) : ""}
               </div>
               <h2 style="font-size:22px; font-weight:700; margin-top:2px;">${escapeHtml(p.name)}</h2>
@@ -1709,21 +1710,9 @@
       `;
     }
 
-    function selectDetailAngle(src) {
-      activeDetailImg = src;
-      renderApp();
-    }
-
-    function pickDetailSize(sz) {
-      selectedDetailSize = selectedDetailSize === sz ? "" : sz;
-      renderApp();
-    }
-
-    function pickDetailColor(name, img) {
-      selectedDetailColor = selectedDetailColor === name ? "" : name;
-      if (img) activeDetailImg = img;
-      renderApp();
-    }
+    function selectDetailAngle(src) { activeDetailImg = src; renderApp(); }
+    function pickDetailSize(sz) { selectedDetailSize = selectedDetailSize === sz ? "" : sz; renderApp(); }
+    function pickDetailColor(name, img) { selectedDetailColor = selectedDetailColor === name ? "" : name; if (img) activeDetailImg = img; renderApp(); }
 
     function addCurrentDetailToShortlist() {
       const p = allProducts[activeDetailIdx];
@@ -1895,9 +1884,7 @@
       document.getElementById("zoomModal").classList.add("open");
     }
 
-    function closeZoom() {
-      document.getElementById("zoomModal").classList.remove("open");
-    }
+    function closeZoom() { document.getElementById("zoomModal").classList.remove("open"); }
 
     // =========================================================
     // EDITOR MODE (Allow-List + GitHub Fine-Grained Token Sync)
@@ -1918,9 +1905,7 @@
       }
     }
 
-    function closeAdmin() {
-      document.getElementById("adminModal").classList.remove("open");
-    }
+    function closeAdmin() { document.getElementById("adminModal").classList.remove("open"); }
 
     function normalizeContact(val) {
       const clean = (val || "").trim().toLowerCase();
@@ -2328,7 +2313,7 @@
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js")
-          .then(() => { document.getElementById("offlineStatus").textContent = "✓ Saved for Offline"; })
+          .then(() => { document.getElementById("offlineStatus").innerHTML = "&#10003; Saved for Offline Viewing"; })
           .catch(() => {});
       });
     }
