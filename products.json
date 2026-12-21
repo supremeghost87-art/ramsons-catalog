@@ -1,4 +1,9 @@
 {
   "whatsappNumber": "9216407823",
-  "products": []
+  "products": [],
+  "siteConfig": {
+    "heroTitle": "Manufacturer of Quality Knitwear",
+    "heroSubtitle": "• Jerseys",
+    "heroImage": "images/hero-banner-54914.jpg"
+  }
 }
