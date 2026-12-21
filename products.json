@@ -16,7 +16,16 @@
         "XXL"
       ],
       "notes": "",
-      "views": [],
+      "views": [
+        {
+          "label": "Front",
+          "image": "images/b-101-front-4856.jpg"
+        },
+        {
+          "label": "Color Chart",
+          "image": "images/b-101-color-chart-7576.jpg"
+        }
+      ],
       "colors": [
         {
           "name": "Gold",
