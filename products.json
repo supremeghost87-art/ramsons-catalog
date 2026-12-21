@@ -16,31 +16,22 @@
         "XXL"
       ],
       "notes": "",
-      "views": [
-        {
-          "label": "Front",
-          "image": "images/b-101-front-7934.jpg"
-        },
-        {
-          "label": "Color Chart",
-          "image": "images/b-101-color-chart-0988.jpg"
-        }
-      ],
+      "views": [],
       "colors": [
         {
           "name": "Gold",
           "hex": "#fefb41",
-          "image": ""
+          "image": "images/b-101-color-gold-2950.jpg"
         },
         {
           "name": "Black",
           "hex": "#000000",
-          "image": ""
+          "image": "images/b-101-color-black-5891.jpg"
         },
         {
           "name": "White",
           "hex": "#ffffff",
-          "image": ""
+          "image": "images/b-101-color-white-8551.jpg"
         }
       ]
     }
