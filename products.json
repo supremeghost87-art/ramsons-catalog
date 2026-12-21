@@ -18,12 +18,8 @@
       "notes": "",
       "views": [
         {
-          "label": "Front",
+          "label": "Jersey",
           "image": "images/b-101-front-4856.jpg"
-        },
-        {
-          "label": "Color Chart",
-          "image": "images/b-101-color-chart-7576.jpg"
         }
       ],
       "colors": [
@@ -41,6 +37,11 @@
           "name": "White",
           "hex": "#ffffff",
           "image": "images/b-101-color-white-8551.jpg"
+        },
+        {
+          "name": "Chart",
+          "hex": "#ffffff",
+          "image": "images/b-101-color-chart-7387.jpg"
         }
       ]
     }
