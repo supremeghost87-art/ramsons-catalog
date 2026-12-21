@@ -18,16 +18,11 @@
       "notes": "",
       "views": [
         {
-          "label": "Jersey",
-          "image": "images/b-101-front-4856.jpg"
+          "label": "Gold",
+          "image": "images/b-101-gold-5517.jpg"
         }
       ],
       "colors": [
-        {
-          "name": "Gold",
-          "hex": "#fefb41",
-          "image": "images/b-101-color-gold-2950.jpg"
-        },
         {
           "name": "Black",
           "hex": "#000000",
