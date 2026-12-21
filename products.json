@@ -48,6 +48,12 @@
   "siteConfig": {
     "heroTitle": "Manufacturer of Quality Knitwear",
     "heroSubtitle": "• Jerseys",
-    "heroImage": "images/hero-banner-54914.jpg"
+    "heroImage": "images/hero-banner-54914.jpg",
+    "categorySettings": {
+      "T-Shirts": {
+        "subs": "Round Neck, Polo, V-Neck",
+        "image": ""
+      }
+    }
   }
 }
