@@ -43,16 +43,16 @@
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
 
-    /* Dark Charcoal & Gold Top Header */
+    /* Header + Persistent Flipkart-Style Search Bar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: var(--ink);
       color: #FFFFFF;
       border-bottom: 1.5px solid var(--accent);
@@ -61,7 +61,7 @@
     .topbar-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 10px 14px;
+      padding: 10px 14px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -79,8 +79,8 @@
     }
 
     .r-crest {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: radial-gradient(circle, #22262E 0%, #121417 100%);
       color: var(--accent);
@@ -89,7 +89,7 @@
       display: grid;
       place-items: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -97,7 +97,7 @@
     .brand-title-wrap {
       display: flex;
       flex-direction: column;
-      line-height: 1.12;
+      line-height: 1.1;
       min-width: 0;
     }
 
@@ -114,13 +114,13 @@
       font-size: 10px;
       color: #D1D5DB;
       font-weight: 500;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .nav-link-btn {
@@ -150,7 +150,7 @@
       height: 34px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: #FFFFFF;
       cursor: pointer;
       position: relative;
@@ -179,10 +179,10 @@
 
     .owner-btn {
       display: none;
-      background: rgba(197, 160, 89, 0.12);
+      background: rgba(197, 160, 89, 0.14);
       color: var(--accent);
       border: 1px solid var(--accent);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
@@ -190,48 +190,59 @@
       white-space: nowrap;
     }
 
-    .owner-btn:hover {
-      background: var(--accent);
-      color: var(--ink);
-    }
+    .owner-btn:hover { background: var(--accent); color: var(--ink); }
 
-    /* Search Bar */
-    .search-band {
-      background: var(--surface);
-      color: var(--ink);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: none;
-    }
-
-    .search-band.visible { display: block; }
-
-    .search-band-inner {
+    /* Always-Visible Top Search Bar */
+    .search-strip {
       max-width: 1240px;
       margin: 0 auto;
+      padding: 0 14px 10px;
+    }
+
+    .search-box {
+      position: relative;
       display: flex;
-      gap: 8px;
       align-items: center;
+      background: #FFFFFF;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.45);
     }
 
-    .search-band input {
-      flex: 1;
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      background: var(--bg);
-      color: var(--ink);
+    .search-box svg {
+      margin-left: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
       outline: none;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--ink);
+      background: transparent;
     }
 
-    .search-band input:focus { border-color: var(--accent); }
+    .search-clear-btn {
+      display: none;
+      border: none;
+      background: none;
+      color: var(--muted);
+      padding: 0 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
 
-    /* Main Container */
+    .search-clear-btn.visible { display: block; }
+
+    /* Container */
     .container {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 16px 14px;
+      padding: 14px 12px;
     }
 
     /* Hero Banner */
@@ -243,8 +254,8 @@
       border: 1px solid rgba(197, 160, 89, 0.4);
       display: grid;
       grid-template-columns: 1fr;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(18, 20, 23, 0.1);
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(18, 20, 23, 0.08);
     }
 
     .hero-kicker {
@@ -256,52 +267,41 @@
     }
 
     .hero-copy {
-      padding: 20px 18px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .hero h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 26px;
+      font-size: 25px;
       line-height: 1.15;
       font-weight: 700;
       color: #FFFFFF;
     }
 
-    .hero p {
-      font-size: 12px;
-      color: #D1D5DB;
-    }
+    .hero p { font-size: 12px; color: #D1D5DB; }
 
-    .hero-cta-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 6px;
-    }
+    .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
 
     .btn-gold-outline {
       background: rgba(197, 160, 89, 0.14);
       color: var(--accent);
       border: 1px solid var(--accent);
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-gold-outline:hover {
-      background: var(--accent);
-      color: var(--ink);
-    }
+    .btn-gold-outline:hover { background: var(--accent); color: var(--ink); }
 
     .hero-visual {
       background: #1B1E24;
-      max-height: 150px;
+      max-height: 145px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -310,29 +310,29 @@
 
     .hero-visual img {
       width: 100%;
-      height: 150px;
+      height: 145px;
       object-fit: cover;
       display: block;
       opacity: 0.94;
     }
 
-    /* Mobile Trust Strip */
+    /* Trust Strip */
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .trust-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
+      border-radius: 9px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      gap: 7px;
+      font-size: 11px;
       font-weight: 600;
     }
 
@@ -344,12 +344,12 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .sec-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--ink);
     }
@@ -367,18 +367,18 @@
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
     .cat-pill-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 7px 9px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -389,8 +389,8 @@
     }
 
     .cat-mini-thumb {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 8px;
       background: var(--photo-bg);
       padding: 4px;
@@ -400,18 +400,8 @@
       overflow: hidden;
     }
 
-    .cat-mini-thumb img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .cat-svg-icon {
-      width: 24px;
-      height: 24px;
-      color: #2B303A;
-    }
-
+    .cat-mini-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .cat-svg-icon { width: 22px; height: 22px; color: #2B303A; }
     .cat-meta { min-width: 0; flex: 1; }
 
     .cat-meta-title {
@@ -434,17 +424,17 @@
     /* Filter Pills */
     .pill-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
     .pill-row::-webkit-scrollbar { display: none; }
 
     .pill {
       white-space: nowrap;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -454,23 +444,19 @@
       cursor: pointer;
     }
 
-    .pill.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
+    .pill.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 
-    /* Product Cards */
+    /* Dense Flipkart-Style 2-Column Listing Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 10px;
     }
 
     .prod-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -480,37 +466,32 @@
       position: relative;
       background: var(--photo-bg);
       aspect-ratio: 1 / 1;
-      padding: 14px;
+      padding: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .prod-media img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+    .prod-media img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 
     .prod-id-tag {
       position: absolute;
-      top: 9px;
-      left: 9px;
+      top: 7px;
+      left: 7px;
       background: var(--ink);
       color: #FFFFFF;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 5px;
-      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
     }
 
     .save-btn {
       position: absolute;
-      bottom: 9px;
-      right: 9px;
+      bottom: 7px;
+      right: 7px;
       width: 28px;
       height: 28px;
       border-radius: 50%;
@@ -525,31 +506,48 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
-    .save-btn.saved {
-      background: var(--accent);
-      color: var(--ink);
-      border-color: var(--accent);
-    }
+    .save-btn.saved { background: var(--accent); color: var(--ink); border-color: var(--accent); }
 
     .prod-body {
-      padding: 11px 12px 12px;
+      padding: 9px 10px 10px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .prod-title { font-size: 14px; font-weight: 700; line-height: 1.25; cursor: pointer; }
-    .prod-spec-line { font-size: 11px; color: var(--muted); }
-    .mini-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
-    .mini-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); }
+    .prod-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
-    .prod-card-foot { margin-top: auto; padding-top: 8px; display: flex; gap: 6px; }
+    .spec-chips-mini { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1px; }
+
+    .spec-chip {
+      font-size: 10px;
+      font-weight: 600;
+      color: #374151;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .mini-dots { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+    .mini-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); }
+
+    .prod-card-foot { margin-top: auto; padding-top: 7px; display: flex; gap: 5px; }
 
     .btn-detail {
       flex: 1;
-      padding: 7px 8px;
-      border-radius: 7px;
+      padding: 6px 6px;
+      border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
@@ -559,8 +557,8 @@
     }
 
     .btn-wa-mini {
-      padding: 7px 10px;
-      border-radius: 7px;
+      padding: 6px 9px;
+      border-radius: 6px;
       border: 1px solid #B7E4C7;
       background: #ECFDF3;
       color: var(--whatsapp);
@@ -569,12 +567,11 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
     }
 
     .btn-wa-mini:hover { background: var(--whatsapp); color: #FFFFFF; }
 
-    /* Product Detail View */
+    /* Product Detail View (Flipkart Carousel + Thumbnails + Amazon Specs) */
     .detail-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -584,72 +581,235 @@
 
     .detail-stage {
       background: var(--photo-bg);
-      padding: 18px;
+      padding: 14px 12px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .detail-main-img-wrap {
+    .carousel-shell {
+      position: relative;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--photo-bg);
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .carousel-slide {
+      min-width: 100%;
       aspect-ratio: 1 / 1;
+      scroll-snap-align: start;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 8px;
       cursor: zoom-in;
     }
 
-    .detail-main-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .angle-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-    .thumb-strip { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
+    .carousel-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .carousel-counter {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(18, 20, 23, 0.78);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      pointer-events: none;
+    }
+
+    .zoom-hint-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 99px;
+      pointer-events: none;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .c-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #C9C3B8;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .c-dot.active { width: 18px; border-radius: 99px; background: var(--ink); }
+
+    .thumb-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .thumb-strip::-webkit-scrollbar { display: none; }
 
     .thumb-box {
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 64px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
-      padding: 4px;
+      padding: 3px;
       cursor: pointer;
       flex-shrink: 0;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
     }
 
     .thumb-box.active { border: 2px solid var(--ink); }
-    .thumb-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .thumb-box img { width: 100%; height: 42px; object-fit: contain; }
+    .thumb-label { font-size: 9px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50px; }
 
-    .detail-info { padding: 18px; display: grid; gap: 14px; }
+    .detail-info { padding: 16px; display: grid; gap: 14px; }
 
-    .spec-table {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-      display: grid;
+    /* Visual Color Swatch Cards (Myntra/Flipkart Style) */
+    .color-card-strip {
+      display: flex;
       gap: 8px;
-      font-size: 13px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .color-card-strip::-webkit-scrollbar { display: none; }
+
+    .color-swatch-card {
+      min-width: 68px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
     }
 
-    .spec-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .color-swatch-card.selected {
+      border: 2px solid var(--ink);
+      background: var(--surface);
+    }
+
+    .color-swatch-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .color-swatch-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .color-swatch-dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); }
+    .color-swatch-name { font-size: 10px; font-weight: 700; color: var(--ink); }
+
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .choice-chip {
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .choice-chip.selected { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
-    .detail-cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 4px; }
+
+    /* Amazon-Style 2-Column Alternating Spec Table */
+    .spec-table-amazon {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .spec-row-az {
+      display: grid;
+      grid-template-columns: 40% 60%;
+      font-size: 12px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-row-az:last-child { border-bottom: none; }
+    .spec-row-az:nth-child(odd) { background: var(--bg); }
+    .spec-row-az:nth-child(even) { background: var(--surface); }
+    .spec-key { color: var(--muted); font-weight: 600; }
+    .spec-val { color: var(--ink); font-weight: 700; }
+
+    /* Desktop Inline CTA & Mobile Sticky Bottom Bar */
+    .detail-cta-inline { display: none; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 4px; }
+
+    .sticky-detail-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+      box-shadow: 0 -4px 16px rgba(18, 20, 23, 0.08);
+    }
+
+    .btn-shortlist-big {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 12px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .btn-wa-big {
       background: var(--whatsapp);
@@ -665,6 +825,18 @@
       justify-content: center;
       gap: 6px;
     }
+
+    /* "More in this Category" Horizontal Shelf */
+    .shelf-wrap { margin-top: 20px; }
+    .shelf-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .shelf-row::-webkit-scrollbar { display: none; }
+    .shelf-row .prod-card { min-width: 162px; max-width: 172px; flex-shrink: 0; }
 
     /* Shortlist Screen */
     .shortlist-card {
@@ -875,7 +1047,7 @@
 
     .empty-box {
       text-align: center;
-      padding: 38px 18px;
+      padding: 36px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -885,6 +1057,8 @@
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
       .bottom-nav { display: none; }
+      .sticky-detail-bar { display: none; }
+      .detail-cta-inline { display: grid; }
       .desktop-nav { display: flex; }
       .trust-strip { display: none; }
       .owner-btn { display: inline-block; }
@@ -896,14 +1070,14 @@
       .hero-visual { max-height: 240px; }
       .hero-visual img { height: 100%; max-height: 240px; }
       .cat-grid { grid-template-columns: repeat(6, 1fr); gap: 12px; }
-      .products-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .products-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
       .detail-box { display: grid; grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Dark Charcoal & Gold Header -->
+  <!-- Dark Charcoal & Gold Header + Persistent Top Search Bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand-lockup" onclick="navigateTo('home')">
@@ -923,16 +1097,9 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           Shortlist <span class="badge-dot" id="deskShortlistBadge">0</span>
         </button>
-        <button class="nav-link-btn" onclick="toggleSearchBand()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          Search
-        </button>
       </nav>
 
       <div class="top-actions">
-        <button class="icon-btn-dark" onclick="toggleSearchBand()" title="Search Catalog" aria-label="Search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </button>
         <button class="icon-btn-dark" onclick="navigateTo('shortlist')" title="Shortlist" aria-label="Shortlist">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           <span class="badge-dot" id="topShortlistBadge">0</span>
@@ -941,17 +1108,19 @@
       </div>
     </div>
 
-    <div class="search-band" id="searchBand">
-      <div class="search-band-inner">
-        <input type="text" id="searchInput" placeholder="Search Article No., Fabric, GSM, Category, or Style..." />
-        <button class="btn-sm" onclick="clearSearch()">Clear</button>
+    <div class="search-strip">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search Article No., Fabric, GSM, Category..." />
+        <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()" aria-label="Clear search">&times;</button>
       </div>
     </div>
   </header>
 
   <main class="container" id="appView"></main>
 
-  <nav class="bottom-nav">
+  <!-- Mobile Bottom Nav (Shown on non-detail pages) -->
+  <nav class="bottom-nav" id="mainBottomNav">
     <button class="bnav-btn active" id="bnav-home" onclick="navigateTo('home')">
       <span class="bnav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
       <span>Home</span>
@@ -1066,7 +1235,7 @@
             </div>
             <div class="field">
               <label>GSM *</label>
-              <input type="text" id="fGsm" placeholder="e.g. 200" />
+              <input type="text" id="fGsm" placeholder="e.g. 200 GSM" />
             </div>
           </div>
 
@@ -1087,15 +1256,26 @@
           </div>
 
           <div class="field">
-            <label>Gallery Views &amp; Order (Pick 1 Cover for Card; put Color Chart last)</label>
+            <label>Gallery Views &amp; Order (Pick 1 Cover for Card)</label>
             <div class="dynamic-list" id="viewsEditorList"></div>
-            <button type="button" class="btn-sm" onclick="addViewRow('Front')">+ Add View (Front / Color / Chart)</button>
+            <button type="button" class="btn-sm" onclick="addViewRow('Front')">+ Add View (Front / Back / Fabric)</button>
           </div>
 
           <div class="field">
             <label>Color Swatches (Optional photo per color)</label>
             <div class="dynamic-list" id="colorsEditorList"></div>
             <button type="button" class="btn-sm" onclick="addColorRow()">+ Add Color Swatch</button>
+          </div>
+
+          <!-- Dedicated Color Chart Slot (Always appended at the end of gallery) -->
+          <div class="field">
+            <label>Color Chart Photo (Pinned at the end of gallery; keeps Cover intact)</label>
+            <div class="dynamic-item" style="background:var(--surface);">
+              <input type="file" id="fColorChartFile" accept="image/*" style="flex:1; min-width:140px;" />
+              <input type="hidden" id="fColorChartExisting" value="" />
+              <button type="button" class="btn-sm btn-danger" onclick="clearColorChartField()">Clear Chart</button>
+              <div id="fColorChartLabel" style="width:100%; font-size:11px; color:var(--muted);">No color chart set</div>
+            </div>
           </div>
 
           <div style="display:flex; gap:8px;">
@@ -1206,7 +1386,8 @@
     let activeCategory = "All";
     let activeSubCategory = "All";
     let activeDetailIdx = 0;
-    let activeDetailImg = "";
+    let activeSlideIdx = 0;
+    let currentDetailAngles = [];
     let selectedDetailColor = "";
     let selectedDetailSize = "";
     let searchQuery = "";
@@ -1261,34 +1442,36 @@
       const navMap = { home: "bnav-home", categories: "bnav-categories", shortlist: "bnav-shortlist" };
       if (navMap[screen]) document.getElementById(navMap[screen]).classList.add("active");
 
+      const bottomNav = document.getElementById("mainBottomNav");
+      if (bottomNav) bottomNav.style.display = screen === "detail" ? "none" : "";
+
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function toggleSearchBand() {
-      const band = document.getElementById("searchBand");
-      band.classList.toggle("visible");
-      if (band.classList.contains("visible")) document.getElementById("searchInput").focus();
-    }
-
     function focusMobileSearch() {
-      document.getElementById("searchBand").classList.add("visible");
-      document.getElementById("searchInput").focus();
-      if (currentScreen === "home") navigateTo("listing", "All", "All");
+      const inp = document.getElementById("searchInput");
+      if (inp) inp.focus();
+      if (currentScreen !== "listing") navigateTo("listing", "All", "All");
     }
 
     function clearSearch() {
       searchQuery = "";
-      document.getElementById("searchInput").value = "";
+      const inp = document.getElementById("searchInput");
+      if (inp) inp.value = "";
+      document.getElementById("searchClearBtn").classList.remove("visible");
       renderApp();
     }
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value.toLowerCase().trim();
+      document.getElementById("searchClearBtn").classList.toggle("visible", searchQuery.length > 0);
       if (searchQuery && currentScreen !== "listing") {
         currentScreen = "listing";
         activeCategory = "All";
         activeSubCategory = "All";
+        const bottomNav = document.getElementById("mainBottomNav");
+        if (bottomNav) bottomNav.style.display = "";
       }
       renderApp();
     });
@@ -1342,11 +1525,16 @@
 
     function renderApp() {
       const view = document.getElementById("appView");
+      const bottomNav = document.getElementById("mainBottomNav");
+      if (bottomNav) bottomNav.style.display = currentScreen === "detail" ? "none" : "";
+
       try {
         if (currentScreen === "categories") view.innerHTML = renderCategoriesScreen();
         else if (currentScreen === "listing") view.innerHTML = renderListingScreen();
-        else if (currentScreen === "detail") view.innerHTML = renderDetailScreen();
-        else if (currentScreen === "shortlist") view.innerHTML = renderShortlistScreen();
+        else if (currentScreen === "detail") {
+          view.innerHTML = renderDetailScreen();
+          bindCarouselScroll();
+        } else if (currentScreen === "shortlist") view.innerHTML = renderShortlistScreen();
         else view.innerHTML = renderHomeScreen();
       } catch (err) {
         view.innerHTML = `<div class="empty-box">View error: ${escapeHtml(err.message)}</div>`;
@@ -1481,9 +1669,9 @@
             <button class="sec-link" onclick="navigateTo('home')">&larr; Home</button>
             <h2 class="sec-title">${escapeHtml(activeCategory === "All" ? "All Articles" : activeCategory)}</h2>
           </div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="font-size:12px; color:var(--muted);">${items.length} Article${items.length === 1 ? "" : "s"}</span>
-            ${activeCategory !== "All" ? `<button class="btn-sm" onclick="shareFilteredLink()">Share View</button>` : ""}
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:12px; color:var(--muted);">${items.length} item${items.length === 1 ? "" : "s"}</span>
+            ${activeCategory !== "All" ? `<button class="btn-sm" onclick="shareFilteredLink()">Share</button>` : ""}
           </div>
         </div>
 
@@ -1505,7 +1693,7 @@
 
         ${items.length > 0
           ? `<section class="products-grid">${items.map(p => renderProductCard(p, p.idx)).join("")}</section>`
-          : `<div class="empty-box">No matching articles in this view yet.</div>`
+          : `<div class="empty-box">No matching articles found.</div>`
         }
       `;
     }
@@ -1527,12 +1715,15 @@
               title="Shortlist Article">${saved ? "&#10003;" : "+"}</button>
             ${imgSrc
               ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" loading="lazy" />`
-              : `<span style="font-size:12px; color:var(--muted);">2D Photo Pending</span>`
+              : `<span style="font-size:11px; color:var(--muted);">Photo Pending</span>`
             }
           </div>
           <div class="prod-body">
             <div class="prod-title" onclick="openDetail(${idx})">${escapeHtml(p.name)}</div>
-            <div class="prod-spec-line">${escapeHtml(p.fabric)} &bull; ${escapeHtml(p.gsm)}</div>
+            <div class="spec-chips-mini">
+              ${p.fabric ? `<span class="spec-chip">${escapeHtml(p.fabric)}</span>` : ""}
+              ${p.gsm ? `<span class="spec-chip">${escapeHtml(p.gsm)}</span>` : ""}
+            </div>
             ${(p.colors && p.colors.length > 0) ? `
               <div class="mini-dots">
                 ${p.colors.map(c => `<span class="mini-dot" style="background:${escapeHtml(c.hex || "#121417")}" title="${escapeHtml(c.name)}"></span>`).join("")}
@@ -1551,8 +1742,7 @@
       const p = allProducts[idx];
       if (!p) return;
       activeDetailIdx = idx;
-      const views = (p.views || []).filter(v => v && v.image);
-      activeDetailImg = getArticleCover(p) || (views[0] ? views[0].image : "");
+      activeSlideIdx = 0;
       selectedDetailColor = (p.colors && p.colors[0]) ? p.colors[0].name : "";
       selectedDetailSize = (p.sizes && p.sizes[0]) ? p.sizes[0] : "";
       currentScreen = "detail";
@@ -1560,14 +1750,49 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function buildDetailAngles(p) {
+      const views = (p.views || []).filter(v => v && v.image);
+      const colorImgs = (p.colors || []).filter(c => c && c.image).map(c => ({ label: c.name, image: c.image }));
+      const chartImgs = p.colorChartImage ? [{ label: "Color Chart", image: p.colorChartImage }] : [];
+      const seen = new Set();
+      const combined = [];
+
+      // Keep pinned cover first if it exists, then remaining views, color images, and Color Chart strictly at the end
+      const cover = getArticleCover(p);
+      if (cover) {
+        const matchView = views.find(v => v.image === cover);
+        combined.push({ label: matchView ? matchView.label : "Cover", image: cover });
+        seen.add(cover);
+      }
+
+      views.forEach(v => {
+        if (!seen.has(v.image)) {
+          combined.push({ label: v.label || "View", image: v.image });
+          seen.add(v.image);
+        }
+      });
+
+      colorImgs.forEach(c => {
+        if (!seen.has(c.image)) {
+          combined.push({ label: c.label, image: c.image });
+          seen.add(c.image);
+        }
+      });
+
+      chartImgs.forEach(ch => {
+        combined.push(ch);
+      });
+
+      return combined;
+    }
+
     function renderDetailScreen() {
       const p = allProducts[activeDetailIdx];
       if (!p) return renderHomeScreen();
 
-      const views = (p.views || []).filter(v => v && v.image);
-      const colorImgs = (p.colors || []).filter(c => c && c.image).map(c => ({ label: `Color: ${c.name}`, image: c.image }));
-      const allAngles = [...views, ...colorImgs];
-      const currentSrc = activeDetailImg || getArticleCover(p) || (allAngles[0] ? allAngles[0].image : "");
+      currentDetailAngles = buildDetailAngles(p);
+      const totalSlides = currentDetailAngles.length;
+      if (activeSlideIdx >= totalSlides) activeSlideIdx = 0;
 
       const waLines = [
         `Hello Ramsons Hosiery Works, I would like to inquire about:`,
@@ -1580,6 +1805,11 @@
         ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waLines.join("\n"))}`
         : `https://wa.me/?text=${encodeURIComponent(waLines.join("\n"))}`;
 
+      const related = allProducts
+        .map((item, idx) => ({ item, idx }))
+        .filter(x => x.idx !== activeDetailIdx && x.item.category === p.category)
+        .slice(0, 8);
+
       return `
         <div class="sec-head">
           <button class="sec-link" onclick="navigateTo('listing', '${escapeJs(p.category || "All")}', 'All')">&larr; Back to ${escapeHtml(p.category || "Catalog")}</button>
@@ -1588,25 +1818,33 @@
 
         <div class="detail-box">
           <div class="detail-stage">
-            <div class="detail-main-img-wrap" onclick="openZoom('${escapeJs(currentSrc)}', '${escapeJs(p.id + " — " + p.name)}')">
-              ${currentSrc
-                ? `<img src="${escapeHtml(currentSrc)}" alt="${escapeHtml(p.name)}" />`
-                : `<span style="font-size:13px; color:var(--muted);">2D Photo Pending</span>`
-              }
+            <div class="carousel-shell">
+              <div class="carousel-track" id="detailCarouselTrack">
+                ${totalSlides > 0
+                  ? currentDetailAngles.map((a, i) => `
+                      <div class="carousel-slide" onclick="openZoom('${escapeJs(a.image)}', '${escapeJs(p.id + " — " + a.label)}')">
+                        <img src="${escapeHtml(a.image)}" alt="${escapeHtml(a.label)}" />
+                      </div>
+                    `).join("")
+                  : `<div class="carousel-slide"><span style="font-size:13px; color:var(--muted);">2D Photo Pending</span></div>`
+                }
+              </div>
+              ${totalSlides > 0 ? `<div class="carousel-counter" id="carouselCounter">1 / ${totalSlides}</div>` : ""}
+              ${totalSlides > 0 ? `<div class="zoom-hint-pill">Tap to zoom</div>` : ""}
             </div>
 
-            ${allAngles.length > 1 ? `
-              <div class="angle-pills">
-                ${allAngles.map(a => `
-                  <button class="pill ${currentSrc === a.image ? "active" : ""}"
-                    onclick="selectDetailAngle('${escapeJs(a.image)}')">${escapeHtml(a.label)}</button>
+            ${totalSlides > 1 ? `
+              <div class="carousel-dots" id="carouselDots">
+                ${currentDetailAngles.map((_, i) => `
+                  <button class="c-dot ${i === 0 ? "active" : ""}" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}"></button>
                 `).join("")}
               </div>
-              <div class="thumb-strip">
-                ${allAngles.map(a => `
-                  <div class="thumb-box ${currentSrc === a.image ? "active" : ""}"
-                    onclick="selectDetailAngle('${escapeJs(a.image)}')">
+
+              <div class="thumb-strip" id="detailThumbStrip">
+                ${currentDetailAngles.map((a, i) => `
+                  <div class="thumb-box ${i === 0 ? "active" : ""}" onclick="goToSlide(${i})">
                     <img src="${escapeHtml(a.image)}" alt="${escapeHtml(a.label)}" />
+                    <span class="thumb-label">${escapeHtml(a.label)}</span>
                   </div>
                 `).join("")}
               </div>
@@ -1618,15 +1856,28 @@
               <div style="font-size:11px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:1px;">
                 ${escapeHtml(p.id)} &bull; ${escapeHtml(p.category || "")}${p.subCategory ? " &bull; " + escapeHtml(p.subCategory) : ""}
               </div>
-              <h2 style="font-size:22px; font-weight:700; margin-top:2px;">${escapeHtml(p.name)}</h2>
+              <h2 style="font-size:21px; font-weight:700; margin-top:2px;">${escapeHtml(p.name)}</h2>
             </div>
 
-            <div class="spec-table">
-              <div class="spec-row"><span style="color:var(--muted);">Fabric</span><strong>${escapeHtml(p.fabric)}</strong></div>
-              <div class="spec-row"><span style="color:var(--muted);">GSM</span><strong>${escapeHtml(p.gsm)}</strong></div>
-              ${p.fit ? `<div class="spec-row"><span style="color:var(--muted);">Fit</span><strong>${escapeHtml(p.fit)}</strong></div>` : ""}
-              ${p.notes ? `<div class="spec-row"><span style="color:var(--muted);">Notes</span><strong>${escapeHtml(p.notes)}</strong></div>` : ""}
-            </div>
+            ${(p.colors && p.colors.length > 0) ? `
+              <div>
+                <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Color: <span id="selectedColorLabel" style="color:var(--accent-dark);">${escapeHtml(selectedDetailColor || "Select")}</span></div>
+                <div class="color-card-strip">
+                  ${p.colors.map(c => `
+                    <div class="color-swatch-card ${selectedDetailColor === c.name ? "selected" : ""}"
+                      onclick="pickDetailColor('${escapeJs(c.name)}', '${escapeJs(c.image || "")}')">
+                      <div class="color-swatch-thumb">
+                        ${c.image
+                          ? `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" />`
+                          : `<span class="color-swatch-dot" style="background:${escapeHtml(c.hex || "#121417")}"></span>`
+                        }
+                      </div>
+                      <span class="color-swatch-name">${escapeHtml(c.name)}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
 
             ${(p.sizes && p.sizes.length > 0) ? `
               <div>
@@ -1640,33 +1891,95 @@
               </div>
             ` : ""}
 
-            ${(p.colors && p.colors.length > 0) ? `
-              <div>
-                <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Select Color</div>
-                <div class="chips-wrap">
-                  ${p.colors.map(c => `
-                    <button class="choice-chip ${selectedDetailColor === c.name ? "selected" : ""}"
-                      onclick="pickDetailColor('${escapeJs(c.name)}', '${escapeJs(c.image || "")}')">
-                      <span class="mini-dot" style="background:${escapeHtml(c.hex || "#121417")}"></span>
-                      ${escapeHtml(c.name)}
-                    </button>
-                  `).join("")}
-                </div>
+            <div>
+              <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Key Highlights</div>
+              <div class="spec-table-amazon">
+                <div class="spec-row-az"><span class="spec-key">Article ID</span><span class="spec-val">${escapeHtml(p.id)}</span></div>
+                <div class="spec-row-az"><span class="spec-key">Fabric</span><span class="spec-val">${escapeHtml(p.fabric)}</span></div>
+                <div class="spec-row-az"><span class="spec-key">GSM</span><span class="spec-val">${escapeHtml(p.gsm)}</span></div>
+                ${p.fit ? `<div class="spec-row-az"><span class="spec-key">Fit</span><span class="spec-val">${escapeHtml(p.fit)}</span></div>` : ""}
+                ${(p.sizes && p.sizes.length > 0) ? `<div class="spec-row-az"><span class="spec-key">Sizes</span><span class="spec-val">${escapeHtml(p.sizes.join(", "))}</span></div>` : ""}
+                ${p.notes ? `<div class="spec-row-az"><span class="spec-key">Notes / MOQ</span><span class="spec-val">${escapeHtml(p.notes)}</span></div>` : ""}
               </div>
-            ` : ""}
+            </div>
 
-            <div class="detail-cta-grid">
-              <button class="btn-sm" style="padding:12px;" onclick="addCurrentDetailToShortlist()">+ Add to Shortlist</button>
+            <div class="detail-cta-inline">
+              <button class="btn-shortlist-big" onclick="addCurrentDetailToShortlist()">+ Add to Shortlist</button>
               <a class="btn-wa-big" href="${waHref}" target="_blank" rel="noopener">Inquire on WhatsApp</a>
             </div>
           </div>
         </div>
+
+        ${related.length > 0 ? `
+          <section class="shelf-wrap">
+            <div class="sec-head">
+              <h3 class="sec-title">More in ${escapeHtml(p.category || "Catalog")}</h3>
+              <button class="sec-link" onclick="navigateTo('listing', '${escapeJs(p.category || "All")}', 'All')">See All &rarr;</button>
+            </div>
+            <div class="shelf-row">
+              ${related.map(r => renderProductCard(r.item, r.idx)).join("")}
+            </div>
+          </section>
+        ` : ""}
+
+        <div class="sticky-detail-bar">
+          <button class="btn-shortlist-big" onclick="addCurrentDetailToShortlist()">+ Shortlist</button>
+          <a class="btn-wa-big" href="${waHref}" target="_blank" rel="noopener">Inquire on WhatsApp</a>
+        </div>
       `;
     }
 
-    function selectDetailAngle(src) { activeDetailImg = src; renderApp(); }
-    function pickDetailSize(sz) { selectedDetailSize = selectedDetailSize === sz ? "" : sz; renderApp(); }
-    function pickDetailColor(name, img) { selectedDetailColor = selectedDetailColor === name ? "" : name; if (img) activeDetailImg = img; renderApp(); }
+    function bindCarouselScroll() {
+      const track = document.getElementById("detailCarouselTrack");
+      if (!track) return;
+      let ticking = false;
+      track.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const width = track.clientWidth || 1;
+          const idx = Math.round(track.scrollLeft / width);
+          if (idx !== activeSlideIdx && idx >= 0 && idx < currentDetailAngles.length) {
+            activeSlideIdx = idx;
+            syncCarouselUI();
+          }
+          ticking = false;
+        });
+      });
+    }
+
+    function goToSlide(idx) {
+      const track = document.getElementById("detailCarouselTrack");
+      if (!track) return;
+      activeSlideIdx = idx;
+      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+      syncCarouselUI();
+    }
+
+    function syncCarouselUI() {
+      const counter = document.getElementById("carouselCounter");
+      if (counter && currentDetailAngles.length > 0) {
+        counter.textContent = `${activeSlideIdx + 1} / ${currentDetailAngles.length}`;
+      }
+      document.querySelectorAll("#carouselDots .c-dot").forEach((d, i) => d.classList.toggle("active", i === activeSlideIdx));
+      document.querySelectorAll("#detailThumbStrip .thumb-box").forEach((t, i) => t.classList.toggle("active", i === activeSlideIdx));
+    }
+
+    function pickDetailSize(sz) {
+      selectedDetailSize = selectedDetailSize === sz ? "" : sz;
+      renderApp();
+    }
+
+    function pickDetailColor(name, img) {
+      selectedDetailColor = selectedDetailColor === name ? "" : name;
+      renderApp();
+      if (img) {
+        const targetIdx = currentDetailAngles.findIndex(a => a.image === img);
+        if (targetIdx >= 0) {
+          setTimeout(() => goToSlide(targetIdx), 40);
+        }
+      }
+    }
 
     function addCurrentDetailToShortlist() {
       const p = allProducts[activeDetailIdx];
@@ -1917,6 +2230,12 @@
 
       if (tab === "sections") renderSectionsEditor();
       if (tab === "manage") renderManageList();
+    }
+
+    function clearColorChartField() {
+      document.getElementById("fColorChartFile").value = "";
+      document.getElementById("fColorChartExisting").value = "";
+      document.getElementById("fColorChartLabel").textContent = "No color chart set";
     }
 
     function renderSectionsEditor() {
@@ -2198,7 +2517,7 @@
       div.className = "dynamic-item view-editor-row";
       div.dataset.cover = isCover ? "1" : "0";
       div.innerHTML = `
-        <input type="text" class="v-label" placeholder="Label (Front, Navy, Chart)" value="${escapeHtml(defaultLabel)}" style="flex:1; min-width:110px;" />
+        <input type="text" class="v-label" placeholder="Label (Front, Back, Fabric)" value="${escapeHtml(defaultLabel)}" style="flex:1; min-width:110px;" />
         <input type="file" class="v-file" accept="image/*" style="flex:1; min-width:130px;" />
         <input type="hidden" class="v-existing" value="${escapeHtml(existingPath)}" />
         <button type="button" class="btn-sm v-cover-btn ${isCover ? "btn-cover-active" : ""}" onclick="setCoverRow(this)">${isCover ? "Cover ✓" : "Set Cover"}</button>
@@ -2254,6 +2573,7 @@
       });
       document.getElementById("viewsEditorList").innerHTML = "";
       document.getElementById("colorsEditorList").innerHTML = "";
+      clearColorChartField();
       addViewRow("Front", "", true);
       document.getElementById("saveArticleBtn").textContent = "Save & Publish";
       document.getElementById("cancelEditBtn").style.display = "none";
@@ -2282,6 +2602,10 @@
 
       document.getElementById("colorsEditorList").innerHTML = "";
       (p.colors || []).forEach(c => addColorRow(c.name, c.hex, c.image || ""));
+
+      const chartPath = p.colorChartImage || "";
+      document.getElementById("fColorChartExisting").value = chartPath;
+      document.getElementById("fColorChartLabel").textContent = chartPath ? "Current: " + chartPath : "No color chart set";
 
       document.getElementById("saveArticleBtn").textContent = "Update Article";
       document.getElementById("cancelEditBtn").style.display = "inline-block";
@@ -2343,6 +2667,7 @@
       if (!repoPath || !repoPath.startsWith("images/")) return;
       const stillUsed = updatedProducts.some(prod =>
         prod.coverImage === repoPath ||
+        prod.colorChartImage === repoPath ||
         (prod.views || []).some(v => v.image === repoPath) ||
         (prod.colors || []).some(c => c.image === repoPath)
       );
@@ -2423,12 +2748,23 @@
           colors.push({ name: cName, hex: cHex, image: finalColorImg });
         }
 
+        // Dedicated Color Chart Upload
+        const chartFileInput = document.getElementById("fColorChartFile");
+        const chartExisting = document.getElementById("fColorChartExisting").value.trim();
+        let colorChartImage = chartExisting;
+        if (chartFileInput.files && chartFileInput.files[0]) {
+          colorChartImage = `images/${slugify(id)}-color-chart-${Date.now().toString().slice(-4)}.jpg`;
+          const b64 = await compressImageToBase64(chartFileInput.files[0]);
+          await uploadImageToGitHub(colorChartImage, b64);
+          if (chartExisting) replacedPaths.push(chartExisting);
+        }
+
         const freshRes = await ghRequest("products.json", "GET");
         const freshMeta = await freshRes.json();
         const freshData = JSON.parse(decodeURIComponent(escape(atob(freshMeta.content.replace(/\n/g, "")))));
         freshData.products = freshData.products || [];
 
-        const articleObj = { id, name, category, subCategory, fabric, gsm, fit, sizes, notes, coverImage, views, colors };
+        const articleObj = { id, name, category, subCategory, fabric, gsm, fit, sizes, notes, coverImage, colorChartImage, views, colors };
         if (editIdx >= 0 && editIdx < freshData.products.length) {
           freshData.products[editIdx] = articleObj;
         } else {
@@ -2497,6 +2833,7 @@
         });
         const oldImgs = [
           removed.coverImage,
+          removed.colorChartImage,
           ...(removed.views || []).map(v => v.image),
           ...(removed.colors || []).map(c => c.image)
         ].filter(Boolean);
