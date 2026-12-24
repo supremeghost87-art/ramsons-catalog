@@ -16,9 +16,11 @@
         "XXL"
       ],
       "notes": "",
+      "coverImage": "images/b-101-gold-5517.jpg",
+      "colorChartImage": "images/b-101-color-chart-2526.jpg",
       "views": [
         {
-          "label": "Gold",
+          "label": "Front",
           "image": "images/b-101-gold-5517.jpg"
         }
       ],
@@ -34,9 +36,9 @@
           "image": "images/b-101-color-white-8551.jpg"
         },
         {
-          "name": "Chart",
-          "hex": "#ffffff",
-          "image": "images/b-101-color-chart-7387.jpg"
+          "name": "Gold",
+          "hex": "#efbf04",
+          "image": "images/b-101-color-gold-9775.jpg"
         }
       ]
     }
